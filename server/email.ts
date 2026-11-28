@@ -59,7 +59,7 @@ export async function sendMagicLinkEmail(
   const html = `
     <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 20px;">
       <h1 style="color: #1a1a2e; border-bottom: 2px solid #F97316; padding-bottom: 10px;">
-        Bem-vindo ao Vernis9
+        Bem-vindo aoAlem Dart
       </h1>
       <p>Clique no botão abaixo para verificar o seu email e criar a sua conta:</p>
       <div style="text-align: center; margin: 30px 0;">
@@ -79,7 +79,7 @@ export async function sendMagicLinkEmail(
 
   await sendBrevoEmail({
     to: email,
-    subject: "Verifique o seu email - Vernis9",
+    subject: "Verifique o seu email -Alem Dart",
     html,
   });
 }

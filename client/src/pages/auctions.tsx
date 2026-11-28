@@ -224,7 +224,7 @@ export default function Auctions() {
 
   return (
     <div className="min-h-screen p-6 space-y-6">
-      <Helmet><title>Leilões — Vernis9</title></Helmet>
+      <Helmet><title>Leilões —Alem Dart</title></Helmet>
       {/* Cabeçalho */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

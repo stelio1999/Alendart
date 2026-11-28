@@ -12,12 +12,12 @@ export interface Faq {
 
 export const FAQS: Faq[] = [
   {
-    question: "O que é o Vernis9?",
+    question: "O que é oAlem Dart?",
     answer:
       "O AlenDarté uma galeria de arte virtual e mercado onde pode explorar obras originais num museu 3D imersivo e ligar-se directamente aos artistas por trás delas.",
   },
   {
-    question: "Quem pode vender arte no Vernis9?",
+    question: "Quem pode vender arte noAlem Dart?",
     answer:
       "Qualquer artista com um perfil verificado pode listar obras originais, gravuras e edições. Os artistas mantêm controlo total do seu catálogo e dos seus preços.",
   },
@@ -39,7 +39,7 @@ export const FAQS: Faq[] = [
   {
     question: "Quem é Alexandra Constantin?",
     answer:
-      "Alexandra Constantin é uma pintora em vidro reverso em exposição no Vernis9, a trabalhar a partir dos Países Baixos. Explore as suas obras originais e leia a sua história no perfil de artista:",
+      "Alexandra Constantin é uma pintora em vidro reverso em exposição noAlem Dart, a trabalhar a partir dos Países Baixos. Explore as suas obras originais e leia a sua história no perfil de artista:",
     link: {
       text: "Alexandra Constantin",
       href: "/artists/alexandra-constantin-4493f600",

@@ -38,7 +38,7 @@ export default function Exhibitions() {
 
   return (
     <div className="container mx-auto p-6 max-w-5xl space-y-10">
-      <Helmet><title>Exposições — Vernis9</title></Helmet>
+      <Helmet><title>Exposições —Alem Dart</title></Helmet>
       <div>
         <h1 className="text-3xl font-bold font-serif">Exposições</h1>
         <p className="text-muted-foreground mt-1">Experiências de arte curadas — percorre cada exposição em 3D</p>

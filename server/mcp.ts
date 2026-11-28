@@ -52,7 +52,7 @@ export function createMcpServer(userId: string, session: SessionRef = {}): McpSe
   mcp.resource(
     "all-artists",
     "vernis9://artists",
-    { description: "List all artists on Vernis9" },
+    { description: "List all artists onAlem Dart" },
     async () => ({
       contents: [
         {

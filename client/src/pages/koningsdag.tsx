@@ -430,7 +430,7 @@ export default function Koningsdag() {
                   margin: "0 0 28px 0",
                 }}
               >
-                — Alexandra &amp; Vernis9
+                — Alexandra &amp;Alem Dart
               </p>
               <a
                 href="/"

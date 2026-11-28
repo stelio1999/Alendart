@@ -86,55 +86,55 @@ export function __resetHomeHeroCache(): void {
 const STATIC_ROUTES: Record<string, Pick<MetaTags, "title" | "ogType"> & { description?: string }> = {
   "/": { title: DEFAULT_TITLE, ogType: "website" },
   "/gallery": {
-    title: "Galeria Virtual 3D — Vernis9",
+    title: "Galeria Virtual 3D —Alem Dart",
     ogType: "website",
     description:
       "Caminhe pelo museu 3D imersivo doAlem Dart. Entre nas salas de cada artista e explore obras curadas num espaço de galeria virtual.",
   },
   "/exhibitions": {
-    title: "Exposições — Vernis9",
+    title: "Exposições —Alem Dart",
     ogType: "website",
     description:
       "Exposições curadas no AlenDart— colecções temáticas com artistas internacionais. Descubra o que está em cartaz e o que vem a seguir.",
   },
   "/store": {
-    title: "Loja de Arte — Vernis9",
+    title: "Loja de Arte —Alem Dart",
     ogType: "website",
     description:
       "Compre obras originais directamente ao artista noAlem Dart. Pinturas, gravuras, escultura e mais — preços justos, sem intermediário de galeria.",
   },
   "/auctions": {
-    title: "Leilões — Vernis9",
+    title: "Leilões —Alem Dart",
     ogType: "website",
     description:
       "Licitе obras exclusivas noAlem Dart. Leilões ao vivo de pinturas, escultura e edições limitadas de artistas emergentes e consagrados.",
   },
   "/artists": {
-    title: "Artistas — Vernis9",
+    title: "Artistas —Alem Dart",
     ogType: "website",
     description:
       "Descubra artistas noAlem Dart. Navegue por perfis, veja portfólios e entre na sala de exposição 3D de cada artista.",
   },
   "/blog": {
-    title: "Blog — Vernis9",
+    title: "Blog —Alem Dart",
     ogType: "website",
     description:
       "Histórias, entrevistas e reflexões da comunidadeAlem Dart. Leia sobre os artistas, as obras e o mundo por trás delas.",
   },
   "/changelog": {
-    title: "Registo de Alterações — Vernis9",
+    title: "Registo de Alterações —Alem Dart",
     ogType: "website",
     description:
       "O que há de novo no AlenDart— notas de lançamento com funcionalidades, melhorias e correcções publicadas na plataforma.",
   },
   "/privacy": {
-    title: "Política de Privacidade — Vernis9",
+    title: "Política de Privacidade —Alem Dart",
     ogType: "website",
     description:
       "Política de privacidade do AlenDart— como recolhemos, usamos e protegemos os seus dados pessoais, e os seus direitos como utilizador.",
   },
   "/terms": {
-    title: "Termos de Serviço — Vernis9",
+    title: "Termos de Serviço —Alem Dart",
     ogType: "website",
     description:
       "Termos de serviço do AlenDart— as regras para usar a plataforma como visitante, comprador ou artista.",
@@ -246,7 +246,7 @@ function buildArtworkMetaFrom(artwork: {
   const description = rawDescription.slice(0, 160);
   const image = toAbsoluteUrl(artwork.imageUrl);
   const artworkUrl = `${SITE_URL}/artworks/${artwork.slug}`;
-  const title = `${artwork.title} de ${artwork.artist.name} — Vernis9`;
+  const title = `${artwork.title} de ${artwork.artist.name} —Alem Dart`;
   const priceNumber = Number(artwork.price);
   const hasValidPrice = Number.isFinite(priceNumber) && priceNumber > 0;
   const visualArtworkLd: Record<string, unknown> = {
@@ -373,9 +373,9 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
           ...(sameAs.length ? { sameAs } : {}),
         };
         return {
-          title: `${artist.name} — Vernis9`,
+          title: `${artist.name} —Alem Dart`,
           description,
-          ogTitle: `${artist.name} — Vernis9`,
+          ogTitle: `${artist.name} —Alem Dart`,
           ogDescription: description,
           ogType: "profile",
           ogUrl: artistUrl,
@@ -428,7 +428,7 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
         const heroImage = gallery.artworks[0]?.imageUrl;
         const image = heroImage ? toAbsoluteUrl(heroImage) : DEFAULT_OG_IMAGE;
         const galleryUrl = `${SITE_URL}/curator-gallery/${gallery.id}`;
-        const title = `${gallery.name} — Exposição Vernis9`;
+        const title = `${gallery.name} — ExposiçãoAlem Dart`;
         const eventLd: Record<string, unknown> = {
           "@context": "https://schema.org",
           "@type": "ExhibitionEvent",
@@ -492,7 +492,7 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
         const heroImage = gallery.artworks[0]?.imageUrl;
         const image = heroImage ? toAbsoluteUrl(heroImage) : DEFAULT_OG_IMAGE;
         const galleryUrl = `${SITE_URL}/exhibitions/${gallery.slug}`;
-        const title = `${gallery.name} — Exposição Vernis9`;
+        const title = `${gallery.name} — ExposiçãoAlem Dart`;
         const eventLd: Record<string, unknown> = {
           "@context": "https://schema.org",
           "@type": "Event",
@@ -554,7 +554,7 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
         const description = rawDescription.slice(0, 160);
         const image = toAbsoluteUrl(artwork.imageUrl);
         const auctionUrl = `${SITE_URL}/auctions/${auction.slug}`;
-        const title = `${artwork.title} — Leilão ao Vivo — Vernis9`;
+        const title = `${artwork.title} — Leilão ao Vivo —Alem Dart`;
         const currentBidNumber = Number(auction.currentBid ?? auction.startingPrice);
         const hasValidBid = Number.isFinite(currentBidNumber) && currentBidNumber > 0;
         const now = new Date();
@@ -657,9 +657,9 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
           ...(post.coverImageUrl ? { image: toAbsoluteUrl(post.coverImageUrl) } : {}),
         };
                 return {
-          title: `${post.title} — Blog Vernis9`,
+          title: `${post.title} — BlogAlem Dart`,
           description,
-          ogTitle: `${post.title} — Blog Vernis9`,
+          ogTitle: `${post.title} — BlogAlem Dart`,
           ogDescription: description,
           ogType: "article",
           ogUrl: postUrl,

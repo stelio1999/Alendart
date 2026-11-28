@@ -173,7 +173,7 @@ export default function Gallery() {
 
   return (
     <div className={`flex flex-col relative overflow-hidden ${isImmersive ? "h-screen" : "h-full"}`} ref={galleryRef}>
-      <Helmet><title>Galeria Virtual 3D — Vernis9</title></Helmet>
+      <Helmet><title>Galeria Virtual 3D —Alem Dart</title></Helmet>
       {isImmersive && (
         <Button
           size="icon"

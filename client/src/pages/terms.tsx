@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 export default function Terms() {
   return (
     <div className="min-h-screen">
-      <Helmet><title>Termos de Serviço — Vernis9</title></Helmet>
+      <Helmet><title>Termos de Serviço —Alem Dart</title></Helmet>
       <div className="mx-auto max-w-3xl px-6 py-12 sm:py-16">
         <h1 className="font-serif text-4xl font-bold mb-2">Termos de Serviço</h1>
         <p className="text-sm text-muted-foreground mb-10">Última actualização: 26 de Março de 2026</p>
@@ -13,7 +13,7 @@ export default function Terms() {
             <h2 className="font-serif text-2xl font-semibold">1. Introdução</h2>
             <p>
               Bem-vindo àAlem Dart. Estes Termos de Serviço ("Termos")
-              regem o teu acesso e utilização da plataforma Vernis9, incluindo
+              regem o teu acesso e utilização da plataformaAlem Dart, incluindo
               o website, a galeria virtual, o mercado e todos os serviços
               relacionados. Ao criares uma conta ou ao utilizares a plataforma,
               concordas em ficar vinculado a estes Termos.
@@ -128,7 +128,7 @@ export default function Terms() {
           <section>
             <h2 className="font-serif text-2xl font-semibold">9. Propriedade Intelectual</h2>
             <p>
-              A plataforma Vernis9, incluindo o seu design, código, marca e
+              A plataformaAlem Dart, incluindo o seu design, código, marca e
               conteúdo original (excluindo as obras carregadas pelos
               utilizadores), é propriedade da AlenDarte está protegida por
               direitos de autor e leis de propriedade intelectual. Não podes

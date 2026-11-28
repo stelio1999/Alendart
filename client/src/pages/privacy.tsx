@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 export default function Privacy() {
   return (
     <div className="min-h-screen">
-      <Helmet><title>Política de Privacidade — Vernis9</title></Helmet>
+      <Helmet><title>Política de Privacidade —Alem Dart</title></Helmet>
       <div className="mx-auto max-w-3xl px-6 py-12 sm:py-16">
         <h1 className="font-serif text-4xl font-bold mb-2">Política de Privacidade</h1>
         <p className="text-sm text-muted-foreground mb-10">Última actualização: 26 de Março de 2026</p>

@@ -100,7 +100,7 @@ export default function CuratorGalleryPage() {
               url={getCanonicalShareUrl()}
               itemType="exhibition"
               itemId={gallery.id}
-              title={`${gallery.name} — Exposição Vernis9`}
+              title={`${gallery.name} — ExposiçãoAlem Dart`}
               description={gallery.description || `Exposição curada por ${curatorName} naAlem Dart.`}
               imageUrl={gallery.artworks[0]?.imageUrl}
             />

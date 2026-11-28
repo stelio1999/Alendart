@@ -126,7 +126,7 @@ function buildOverlaySvg(title: string, subtitle: string | undefined, hasSource:
 
   // Bottom brand footer — full-width brand-orange divider with the logo +
   // "vernis9.art" wordmark sitting beneath it. Mirrors the in-app brand
-  // treatment (orange accent + Vernis9Logo). Logo viewBox is 260×60; 1.5×
+  // treatment (orange accent +Alem DartLogo). Logo viewBox is 260×60; 1.5×
   // scale → 390×90 effective, anchored at (60, dividerY + gap).
   const dividerY = HEIGHT - 116;
   const logoY = dividerY + 16;

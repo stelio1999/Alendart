@@ -16,7 +16,7 @@ export default function Blog() {
 
   return (
       <div className="min-h-screen p-6 space-y-6">
-      <Helmet><title>Blog — Vernis9</title></Helmet>
+      <Helmet><title>Blog —Alem Dart</title></Helmet>
       <div className="space-y-1">
         <h1 className="font-serif text-3xl font-bold">Blog</h1>
         <p className="text-muted-foreground">
