@@ -18,8 +18,8 @@ ArtVerse runs on a single VPS with three isolated environments (staging, product
                         +---------+
                         /    |    \
                        /     |     \
-        vernis9.art   staging.     preview.
-                      vernis9.art  vernis9.art
+       Alem Dart.art   staging.     preview.
+                     Alem Dart.art Alem Dart.art
                         \    |    /
                          v   v   v
   +=======================================================+
@@ -98,7 +98,7 @@ All host ports are bound to `127.0.0.1` only (not externally accessible). Nginx 
 | **Local full** | `docker-compose.yml` | 5000 | 5433 | (from .env) | push | Manual | localhost |
 | **Staging** | `artverse-staging` | 5003 | 5435 | `artverse_staging` | push | Auto (main push) | staging.vernis9.art |
 | **Preview** | `artverse-preview` | 5004 | 5436 | `artverse_preview` | push | Auto (redesign/v3 push) | preview.vernis9.art |
-| **Production** | `artverse-production` | 5002 | 5434 | `artverse_production` | migrate | Manual (workflow_dispatch) | vernis9.art |
+| **Production** | `artverse-production` | 5002 | 5434 | `artverse_production` | migrate | Manual (workflow_dispatch) |Alem Dart.art |
 
 ### Database Mode
 
@@ -134,7 +134,7 @@ The `staging` and `production` VPS users can deploy nginx configs via a sudoers-
 ```bash
 # From this dev machine, via SSH:
 scp /tmp/my-config.conf production:/tmp/my-config.conf
-ssh production "sudo deploy-nginx-config /tmp/my-config.conf vernis9.art.conf"
+ssh production "sudo deploy-nginx-config /tmp/my-config.confAlem Dart.art.conf"
 ```
 
 The `deploy-nginx-config` script (installed at `/usr/local/bin/deploy-nginx-config` on the VPS):

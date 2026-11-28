@@ -131,7 +131,7 @@ Worth considering if .nl could be acquired:
 
 | Domain | Status |
 |--------|--------|
-| vernis9.art | AVAILABLE |
+|Alem Dart.art | AVAILABLE |
 
 ### Pricing (.art TLD)
 

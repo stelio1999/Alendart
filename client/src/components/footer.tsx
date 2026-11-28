@@ -157,7 +157,7 @@ export function Footer() {
       {/* Bottom bar */}
       <div className="border-t">
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
-          <p>&copy; {year} Vernis9. Todos os direitos reservados.</p>
+          <p>&copy; {year}Alem Dart. Todos os direitos reservados.</p>
           <div className="flex items-center gap-4">
             <Link
               href="/privacy"

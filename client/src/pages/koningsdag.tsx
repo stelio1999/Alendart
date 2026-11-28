@@ -445,7 +445,7 @@ export default function Koningsdag() {
                   paddingBottom: 2,
                 }}
               >
-                Voltar a vernis9.art →
+                Voltar aAlem Dart.art →
               </a>
             </div>
           )}
@@ -528,7 +528,7 @@ export default function Koningsdag() {
             textTransform: "uppercase",
           }}
         >
-          vernis9.art
+         Alem Dart.art
         </span>
         <span
           style={{

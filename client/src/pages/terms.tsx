@@ -12,7 +12,7 @@ export default function Terms() {
           <section>
             <h2 className="font-serif text-2xl font-semibold">1. Introdução</h2>
             <p>
-              Bem-vindo à Vernis9. Estes Termos de Serviço ("Termos")
+              Bem-vindo àAlem Dart. Estes Termos de Serviço ("Termos")
               regem o teu acesso e utilização da plataforma Vernis9, incluindo
               o website, a galeria virtual, o mercado e todos os serviços
               relacionados. Ao criares uma conta ou ao utilizares a plataforma,
@@ -29,7 +29,7 @@ export default function Terms() {
             <h2 className="font-serif text-2xl font-semibold">2. Elegibilidade</h2>
             <p>
               Deves ter pelo menos 16 anos de idade para criar uma conta na
-              Vernis9. Se tiveres menos de 18 anos, podes utilizar a plataforma
+             Alem Dart. Se tiveres menos de 18 anos, podes utilizar a plataforma
               apenas com o envolvimento e consentimento de um pai ou tutor
               legal. Ao utilizares a plataforma, declaras que cumpre estes
               requisitos.

@@ -1,0 +1,3 @@
+git add .
+git commit -m "Tradução para português de Moçambique, Cloudinary e correção do CSP"
+git push -u origin main

@@ -89,7 +89,7 @@ const STATIC_ROUTES: Record<string, Pick<MetaTags, "title" | "ogType"> & { descr
     title: "Galeria Virtual 3D — Vernis9",
     ogType: "website",
     description:
-      "Caminhe pelo museu 3D imersivo do Vernis9. Entre nas salas de cada artista e explore obras curadas num espaço de galeria virtual.",
+      "Caminhe pelo museu 3D imersivo doAlem Dart. Entre nas salas de cada artista e explore obras curadas num espaço de galeria virtual.",
   },
   "/exhibitions": {
     title: "Exposições — Vernis9",
@@ -101,25 +101,25 @@ const STATIC_ROUTES: Record<string, Pick<MetaTags, "title" | "ogType"> & { descr
     title: "Loja de Arte — Vernis9",
     ogType: "website",
     description:
-      "Compre obras originais directamente ao artista no Vernis9. Pinturas, gravuras, escultura e mais — preços justos, sem intermediário de galeria.",
+      "Compre obras originais directamente ao artista noAlem Dart. Pinturas, gravuras, escultura e mais — preços justos, sem intermediário de galeria.",
   },
   "/auctions": {
     title: "Leilões — Vernis9",
     ogType: "website",
     description:
-      "Licitе obras exclusivas no Vernis9. Leilões ao vivo de pinturas, escultura e edições limitadas de artistas emergentes e consagrados.",
+      "Licitе obras exclusivas noAlem Dart. Leilões ao vivo de pinturas, escultura e edições limitadas de artistas emergentes e consagrados.",
   },
   "/artists": {
     title: "Artistas — Vernis9",
     ogType: "website",
     description:
-      "Descubra artistas no Vernis9. Navegue por perfis, veja portfólios e entre na sala de exposição 3D de cada artista.",
+      "Descubra artistas noAlem Dart. Navegue por perfis, veja portfólios e entre na sala de exposição 3D de cada artista.",
   },
   "/blog": {
     title: "Blog — Vernis9",
     ogType: "website",
     description:
-      "Histórias, entrevistas e reflexões da comunidade Vernis9. Leia sobre os artistas, as obras e o mundo por trás delas.",
+      "Histórias, entrevistas e reflexões da comunidadeAlem Dart. Leia sobre os artistas, as obras e o mundo por trás delas.",
   },
   "/changelog": {
     title: "Registo de Alterações — Vernis9",
@@ -242,7 +242,7 @@ function buildArtworkMetaFrom(artwork: {
   isForSale: boolean | null;
   artist: { name: string; slug: string; avatarUrl: string | null };
 }): MetaTags {
-  const rawDescription = artwork.description || `${artwork.title} de ${artwork.artist.name} no Vernis9.`;
+  const rawDescription = artwork.description || `${artwork.title} de ${artwork.artist.name} noAlem Dart.`;
   const description = rawDescription.slice(0, 160);
   const image = toAbsoluteUrl(artwork.imageUrl);
   const artworkUrl = `${SITE_URL}/artworks/${artwork.slug}`;
@@ -356,7 +356,7 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
       if (artist) {
         const description = artist.bio
           ? artist.bio.slice(0, 160)
-          : `Explore as obras de ${artist.name} no Vernis9.`;
+          : `Explore as obras de ${artist.name} noAlem Dart.`;
         const artistUrl = `${SITE_URL}/artists/${artist.slug}`;
         const sameAs = extractSameAs(artist.socialLinks);
         const personLd: Record<string, unknown> = {
@@ -550,7 +550,7 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
         const artwork = auction.artwork;
         const rawDescription =
           artwork.description ||
-          `Licite "${artwork.title}" de ${artwork.artist.name} — leilão ao vivo no Vernis9.`;
+          `Licite "${artwork.title}" de ${artwork.artist.name} — leilão ao vivo noAlem Dart.`;
         const description = rawDescription.slice(0, 160);
         const image = toAbsoluteUrl(artwork.imageUrl);
         const auctionUrl = `${SITE_URL}/auctions/${auction.slug}`;

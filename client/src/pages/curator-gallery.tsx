@@ -101,7 +101,7 @@ export default function CuratorGalleryPage() {
               itemType="exhibition"
               itemId={gallery.id}
               title={`${gallery.name} — Exposição Vernis9`}
-              description={gallery.description || `Exposição curada por ${curatorName} na Vernis9.`}
+              description={gallery.description || `Exposição curada por ${curatorName} naAlem Dart.`}
               imageUrl={gallery.artworks[0]?.imageUrl}
             />
             {gallery.artworks.length > 0 && layout && (
