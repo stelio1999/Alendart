@@ -1,0 +1,139 @@
+name: Release Finalize
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  finalize:
+    name: Finalize Release
+    if: >-
+      github.event.pull_request.merged == true &&
+      contains(github.event.pull_request.labels.*.name, 'autorelease')
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      issues: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract release metadata
+        id: meta
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          # Extract tag from PR title (format: "release: vX.Y.Z")
+          TAG="${PR_TITLE#release: }"
+          VERSION="${TAG#v}"
+
+          # Validate tag format
+          if ! echo "$TAG" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "ERROR: Invalid tag format: $TAG (expected vX.Y.Z)"
+            exit 1
+          fi
+
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Release tag: ${TAG}"
+
+          # Extract issue numbers from PR body (hidden comment)
+          ISSUE_NUMBERS=$(echo "$PR_BODY" | grep '<!-- RELEASE_ISSUES:' | sed 's/.*<!-- RELEASE_ISSUES: //' | sed 's/ -->.*//')
+          echo "issue_numbers=${ISSUE_NUMBERS}" >> "$GITHUB_OUTPUT"
+          echo "Issues: ${ISSUE_NUMBERS}"
+
+          # Extract changelog body from CHANGELOG.md for this version
+          CHANGELOG_BODY=$(awk -v ver="$VERSION" '
+            /^## \[/ && index($0, "[" ver "]") > 0 {found=1; next}
+            /^## \[/ && found {exit}
+            found {print}
+          ' CHANGELOG.md)
+
+          {
+            echo "changelog_body<<CHANGELOG_EOF"
+            echo "$CHANGELOG_BODY"
+            echo "CHANGELOG_EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Validate CHANGELOG.md has entry for this version
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          CHANGELOG_BODY: ${{ steps.meta.outputs.changelog_body }}
+        run: |
+          # Check that ## [X.Y.Z] exists in CHANGELOG.md
+          if ! grep -qE "^## \[${VERSION}\]" CHANGELOG.md; then
+            echo "ERROR: CHANGELOG.md does not contain an entry for version ${VERSION}"
+            echo "Add a '## [${VERSION}] - YYYY-MM-DD' section to CHANGELOG.md before releasing."
+            echo "See: specs/workflows/VERSIONING.md and postmortem 2026-03-29"
+            exit 1
+          fi
+
+          # Check that the entry has actual content (not just a header)
+          TRIMMED=$(echo "$CHANGELOG_BODY" | sed '/^[[:space:]]*$/d')
+          if [ -z "$TRIMMED" ]; then
+            echo "ERROR: CHANGELOG.md entry for ${VERSION} is empty — add release notes before tagging."
+            exit 1
+          fi
+
+          echo "CHANGELOG.md validated — entry for ${VERSION} found with content."
+
+      - name: Create and push tag
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          git tag "$TAG"
+          git push origin "$TAG"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          CHANGELOG_BODY: ${{ steps.meta.outputs.changelog_body }}
+        run: |
+          printf '%s\n' "$CHANGELOG_BODY" | gh release create "$TAG" --title "$TAG" --notes-file -
+
+      # Production deploy is intentionally manual — see specs/workflows/DEPLOYMENT.md §1
+      # and DECISION-LOG entry 2026-04-10 (#443). After this finalize job runs, dispatch
+      # deploy-production.yml manually once you've verified the release on staging.
+
+      - name: 'Remove "release: next" labels'
+        if: always() && steps.meta.outputs.issue_numbers != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBERS: ${{ steps.meta.outputs.issue_numbers }}
+        run: |
+          for num in $ISSUE_NUMBERS; do
+            echo "Removing 'release: next' label from #$num"
+            gh issue edit "$num" --remove-label "release: next" || true
+          done
+
+      - name: Notify Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RELEASE_STATUS: ${{ job.status }}
+          REPO_NAME: ${{ github.event.repository.name }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          TRIGGERED_BY: ${{ github.actor }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then exit 0; fi
+          if [ "$RELEASE_STATUS" = "success" ]; then EMOJI="🏷️"; else EMOJI="❌"; fi
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d chat_id="${TELEGRAM_CHAT_ID}" \
+            -d parse_mode="HTML" \
+            -d text="@racu8_bot
+          ${EMOJI} <b>New release: ${TAG}</b> [${REPO_NAME}]
+          By: ${TRIGGERED_BY}"

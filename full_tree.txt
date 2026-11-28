@@ -1,0 +1,527 @@
+=== Arquivos na raiz do projeto === 
+.dockerignore 
+.env 
+.gitignore 
+.gitleaks.toml 
+.hadolint.yaml 
+.npmrc 
+.replit 
+.trivyignore.yaml 
+CHANGELOG.md 
+CLAUDE.md 
+components.json 
+docker-compose.dev.yml 
+docker-compose.yml 
+docker-entrypoint.sh 
+Dockerfile 
+drizzle.config.ts 
+eslint.config.mjs 
+full_tree.bat 
+full_tree.txt 
+package-lock.json 
+package.json 
+README.md 
+replit.md 
+tsconfig.json 
+vite.config.ts 
+vitest.config.ts 
+ 
+ 
+=== Árvore da pasta: assets === 
+Folder PATH listing for volume Windows
+Volume serial number is 00000095 F6B2:55A9
+C:\MEUSPROGRAMAS\HTDOCS\ART-WORLD-HUB\ASSETS
+\---fonts
+        Inter-Regular.ttf
+        OFL-Inter.txt
+        OFL-PlayfairDisplay.txt
+        PlayfairDisplay-Bold.ttf
+        
+ 
+ 
+=== Árvore da pasta: client === 
+Folder PATH listing for volume Windows
+Volume serial number is 00000053 F6B2:55A9
+C:\MEUSPROGRAMAS\HTDOCS\ART-WORLD-HUB\CLIENT
+|   index.html
+|   
++---public
+|   |   apple-touch-icon.png
+|   |   BingSiteAuth.xml
+|   |   favicon.png
+|   |   favicon.svg
+|   |   og-default.png
+|   |   
+|   +---campaigns
+|   |   \---koningsdag
+|   |           alexandra-painting.jpg
+|   |           
+|   \---textures
+|           floor-concrete-brutalist-color.jpg
+|           floor-concrete-brutalist-normal.jpg
+|           floor-concrete-brutalist-roughness.jpg
+|           floor-concrete-industrial-color.jpg
+|           floor-concrete-industrial-normal.jpg
+|           floor-concrete-industrial-roughness.jpg
+|           floor-marble-classical-color.jpg
+|           floor-marble-classical-normal.jpg
+|           floor-marble-classical-roughness.jpg
+|           floor-marble-luxury-color.jpg
+|           floor-marble-luxury-normal.jpg
+|           floor-marble-luxury-roughness.jpg
+|           floor-stone-japanese-color.jpg
+|           floor-stone-japanese-normal.jpg
+|           floor-stone-japanese-roughness.jpg
+|           floor-stone-outdoor-color.jpg
+|           floor-stone-outdoor-normal.jpg
+|           floor-stone-outdoor-roughness.jpg
+|           floor-wood-color.jpg
+|           floor-wood-normal.jpg
+|           floor-wood-roughness.jpg
+|           wall-brick-industrial-color.jpg
+|           wall-brick-industrial-normal.jpg
+|           wall-brick-industrial-roughness.jpg
+|           wall-concrete-brutalist-color.jpg
+|           wall-concrete-brutalist-normal.jpg
+|           wall-concrete-brutalist-roughness.jpg
+|           wall-concrete-modern-color.jpg
+|           wall-concrete-modern-normal.jpg
+|           wall-concrete-modern-roughness.jpg
+|           wall-plaster-classical-color.jpg
+|           wall-plaster-classical-normal.jpg
+|           wall-plaster-classical-roughness.jpg
+|           wall-plaster-contemporary-color.jpg
+|           wall-plaster-contemporary-normal.jpg
+|           wall-plaster-contemporary-roughness.jpg
+|           wall-plaster-japanese-color.jpg
+|           wall-plaster-japanese-normal.jpg
+|           wall-plaster-japanese-roughness.jpg
+|           wall-plaster-luxury-color.jpg
+|           wall-plaster-luxury-normal.jpg
+|           wall-plaster-luxury-roughness.jpg
+|           wall-stone-outdoor-color.jpg
+|           wall-stone-outdoor-normal.jpg
+|           wall-stone-outdoor-roughness.jpg
+|           
+\---src
+    |   App.tsx
+    |   index.css
+    |   main.tsx
+    |   vite-env.d.ts
+    |   
+    +---assets
+    |       vernis9-logo.svg
+    |       
+    +---components
+    |   |   app-sidebar.tsx
+    |   |   artwork-card.tsx
+    |   |   artwork-detail-dialog.tsx
+    |   |   artwork-shelf.tsx
+    |   |   bottom-tabs.tsx
+    |   |   cart-sheet.tsx
+    |   |   checkout-dialog.tsx
+    |   |   enquiry-dialog.tsx
+    |   |   footer.tsx
+    |   |   hallway-gallery-3d.tsx
+    |   |   maze-gallery-3d.tsx
+    |   |   public-layout.tsx
+    |   |   responsive-image.tsx
+    |   |   share-buttons.tsx
+    |   |   theme-provider.tsx
+    |   |   theme-toggle.tsx
+    |   |   top-nav.tsx
+    |   |   vernis9-logo.tsx
+    |   |   view-mode-toggle.tsx
+    |   |   
+    |   \---ui
+    |           accordion.tsx
+    |           alert-dialog.tsx
+    |           alert.tsx
+    |           aspect-ratio.tsx
+    |           avatar.tsx
+    |           badge.tsx
+    |           breadcrumb.tsx
+    |           button.tsx
+    |           card.tsx
+    |           carousel.tsx
+    |           chart.tsx
+    |           checkbox.tsx
+    |           collapsible.tsx
+    |           command.tsx
+    |           context-menu.tsx
+    |           dialog.tsx
+    |           drawer.tsx
+    |           dropdown-menu.tsx
+    |           form.tsx
+    |           hover-card.tsx
+    |           input-otp.tsx
+    |           input.tsx
+    |           label.tsx
+    |           menubar.tsx
+    |           navigation-menu.tsx
+    |           pagination.tsx
+    |           popover.tsx
+    |           progress.tsx
+    |           radio-group.tsx
+    |           resizable.tsx
+    |           scroll-area.tsx
+    |           select.tsx
+    |           separator.tsx
+    |           sheet.tsx
+    |           sidebar.tsx
+    |           skeleton.tsx
+    |           slider.tsx
+    |           switch.tsx
+    |           table.tsx
+    |           tabs.tsx
+    |           textarea.tsx
+    |           toast.tsx
+    |           toaster.tsx
+    |           toggle-group.tsx
+    |           toggle.tsx
+    |           tooltip.tsx
+    |           
+    +---hooks
+    |       use-auth.ts
+    |       use-immersive-mode.ts
+    |       use-mobile.tsx
+    |       use-modal-from-query.ts
+    |       use-toast.ts
+    |       
+    +---lib
+    |       artwork-image.ts
+    |       auth-utils.ts
+    |       cart-store.ts
+    |       gallery-templates.ts
+    |       queryClient.ts
+    |       share-urls.ts
+    |       utils.ts
+    |       
+    \---pages
+            admin.tsx
+            artist-dashboard.tsx
+            artist-profile.tsx
+            artists.tsx
+            artwork-detail.tsx
+            auction-detail.tsx
+            auctions.tsx
+            auth-page.tsx
+            blog-post.tsx
+            blog.tsx
+            changelog.tsx
+            curator-dashboard.tsx
+            curator-gallery.tsx
+            exhibition-detail.tsx
+            exhibitions.tsx
+            gallery.tsx
+            home.tsx
+            koningsdag.tsx
+            not-found.tsx
+            privacy.tsx
+            set-password.tsx
+            store.tsx
+            terms.tsx
+            
+ 
+ 
+=== Árvore da pasta: server === 
+Folder PATH listing for volume Windows
+Volume serial number is 0000007E F6B2:55A9
+C:\MEUSPROGRAMAS\HTDOCS\ART-WORLD-HUB\SERVER
+|   db.ts
+|   email.ts
+|   index.ts
+|   logger.ts
+|   mcp-audit.ts
+|   mcp.ts
+|   meta.ts
+|   publish.ts
+|   routes.ts
+|   shutdown.ts
+|   static.ts
+|   storage.ts
+|   vite.ts
+|   
++---lib
+|       artwork-image.ts
+|       og-card.ts
+|       
++---replit_integrations
+|   \---auth
+|           index.ts
+|           replitAuth.ts
+|           routes.ts
+|           storage.ts
+|           
++---routes
+|       health.ts
+|       og-cards.ts
+|       robots.ts
+|       sitemap.ts
+|       
++---types
+|       pino-roll.d.ts
+|       
+\---__tests__
+    |   artist-slug.test.ts
+    |   artwork-image.test.ts
+    |   artwork-price.test.ts
+    |   artwork-slug.test.ts
+    |   auth-approval-middleware.test.ts
+    |   auth-storage.test.ts
+    |   db.test.ts
+    |   logger.test.ts
+    |   mcp-audit.test.ts
+    |   mcp-auth.test.ts
+    |   meta.test.ts
+    |   og-card.test.ts
+    |   responsive-image.test.ts
+    |   routes.test.ts
+    |   share-urls.test.ts
+    |   shutdown.test.ts
+    |   sitemap.test.ts
+    |   spa-404.test.ts
+    |   static-404-guard.test.ts
+    |   storage.test.ts
+    |   
+    \---helpers
+            mock-storage.ts
+            test-app.ts
+            
+ 
+ 
+=== Árvore da pasta: dist === 
+Folder PATH listing for volume Windows
+Volume serial number is 00000033 F6B2:55A9
+C:\MEUSPROGRAMAS\HTDOCS\ART-WORLD-HUB\DIST
+|   index.cjs
+|   
+\---public
+    |   apple-touch-icon.png
+    |   BingSiteAuth.xml
+    |   favicon.png
+    |   favicon.svg
+    |   index.html
+    |   og-default.png
+    |   
+    +---assets
+    |       admin-COlbKsYu.js
+    |       alert-dialog-ClZ8mbPv.js
+    |       arrow-left-RhEvO1MD.js
+    |       arrow-right-CkOwk8gi.js
+    |       artist-dashboard-c8vGKbxl.js
+    |       artist-profile-CixFlN4U.js
+    |       artists-Dp1AHX1o.js
+    |       artwork-card-BlHfj0sW.js
+    |       artwork-detail-BTKV1S0b.js
+    |       artwork-detail-dialog-6BoQ8UkO.js
+    |       auction-detail-BKjmxpto.js
+    |       auctions-B-XEAUdl.js
+    |       auth-page-BcXZmpo1.js
+    |       blog-CCzQi0PM.js
+    |       blog-post-DCy2lOJw.js
+    |       book-open-BYlc7y0t.js
+    |       box-Dx2wwyNm.js
+    |       calendar-DC1QoHQ9.js
+    |       card-DTeKnLy2.js
+    |       changelog-C5l8V1WB.js
+    |       checkout-dialog-8_e64V7Q.js
+    |       chevron-down-CX_DHVZt.js
+    |       chevron-left-B_nMGH62.js
+    |       chevron-up-D0kVSkX3.js
+    |       circle-check-big-DkCvMWP3.js
+    |       clock-ZUouAK2T.js
+    |       curator-dashboard-B_p26CGM.js
+    |       curator-gallery-B450IqN5.js
+    |       enquiry-dialog-CJtHkoyY.js
+    |       exhibition-detail-Cj9c2dAQ.js
+    |       exhibitions-Bb_gaMY_.js
+    |       external-link-B58JYvZV.js
+    |       eye-DBQ40IMv.js
+    |       fa6-s4S2MOr5.js
+    |       form-BTZ2UR3v.js
+    |       gallery-D1qMxfoE.js
+    |       gallery-templates-GXRboW69.js
+    |       home-Dx0Y4_8u.js
+    |       image-_6km3dcr.js
+    |       index-DCmVdDVD.js
+    |       index-DOTDX03C.css
+    |       isPast-DugsYAzr.js
+    |       koningsdag-BM2SDGhC.js
+    |       label-tEJtlX7G.js
+    |       mail-CIQiHtT_.js
+    |       map-pin-CuH_PlIW.js
+    |       maze-gallery-3d-Cz2r-q1g.js
+    |       not-found-DKHaezjL.js
+    |       palette-BI8zD4zd.js
+    |       privacy-DrqudpLL.js
+    |       responsive-image-D7aLh275.js
+    |       schemas-DmpaoIX0.js
+    |       select-S4KDhSwl.js
+    |       set-password-B8ZulZ3N.js
+    |       share-2-BLdmuvX0.js
+    |       share-buttons-BzZ0nK2s.js
+    |       skeleton-D4jC-REO.js
+    |       store-fcshWFaJ.js
+    |       switch-Dih_1tRa.js
+    |       tabs-KQrsrz5u.js
+    |       terms-ChPZUNaq.js
+    |       textarea-Bn16rahZ.js
+    |       view-mode-toggle-B98w8whe.js
+    |       
+    +---campaigns
+    |   \---koningsdag
+    |           alexandra-painting.jpg
+    |           
+    \---textures
+            floor-concrete-brutalist-color.jpg
+            floor-concrete-brutalist-normal.jpg
+            floor-concrete-brutalist-roughness.jpg
+            floor-concrete-industrial-color.jpg
+            floor-concrete-industrial-normal.jpg
+            floor-concrete-industrial-roughness.jpg
+            floor-marble-classical-color.jpg
+            floor-marble-classical-normal.jpg
+            floor-marble-classical-roughness.jpg
+            floor-marble-luxury-color.jpg
+            floor-marble-luxury-normal.jpg
+            floor-marble-luxury-roughness.jpg
+            floor-stone-japanese-color.jpg
+            floor-stone-japanese-normal.jpg
+            floor-stone-japanese-roughness.jpg
+            floor-stone-outdoor-color.jpg
+            floor-stone-outdoor-normal.jpg
+            floor-stone-outdoor-roughness.jpg
+            floor-wood-color.jpg
+            floor-wood-normal.jpg
+            floor-wood-roughness.jpg
+            wall-brick-industrial-color.jpg
+            wall-brick-industrial-normal.jpg
+            wall-brick-industrial-roughness.jpg
+            wall-concrete-brutalist-color.jpg
+            wall-concrete-brutalist-normal.jpg
+            wall-concrete-brutalist-roughness.jpg
+            wall-concrete-modern-color.jpg
+            wall-concrete-modern-normal.jpg
+            wall-concrete-modern-roughness.jpg
+            wall-plaster-classical-color.jpg
+            wall-plaster-classical-normal.jpg
+            wall-plaster-classical-roughness.jpg
+            wall-plaster-contemporary-color.jpg
+            wall-plaster-contemporary-normal.jpg
+            wall-plaster-contemporary-roughness.jpg
+            wall-plaster-japanese-color.jpg
+            wall-plaster-japanese-normal.jpg
+            wall-plaster-japanese-roughness.jpg
+            wall-plaster-luxury-color.jpg
+            wall-plaster-luxury-normal.jpg
+            wall-plaster-luxury-roughness.jpg
+            wall-stone-outdoor-color.jpg
+            wall-stone-outdoor-normal.jpg
+            wall-stone-outdoor-roughness.jpg
+            
+ 
+ 
+=== Árvore da pasta: docs === 
+Folder PATH listing for volume Windows
+Volume serial number is 0000002C F6B2:55A9
+C:\MEUSPROGRAMAS\HTDOCS\ART-WORLD-HUB\DOCS
+\---postmortems
+        2026-03-13-issue-8-direct-push-to-main.md
+        2026-03-29-changelog-version-mismatch.md
+        2026-04-13-dependabot-auto-merge-backlog.md
+        2026-09-10-trivy-scan-blocked-staging-61-days.md
+        POSTMORTEM_TEMPLATE.md
+        POSTMORTEM_WORKFLOW.md
+        README.md
+        
+ 
+ 
+=== Árvore da pasta: migrations === 
+Folder PATH listing for volume Windows
+Volume serial number is 0000007A F6B2:55A9
+C:\MEUSPROGRAMAS\HTDOCS\ART-WORLD-HUB\MIGRATIONS
+|   0000_sturdy_frightful_four.sql
+|   0001_illegal_famine.sql
+|   0002_noisy_iron_monger.sql
+|   0003_whole_grandmaster.sql
+|   0004_nice_flatman.sql
+|   0005_funny_moonstone.sql
+|   0006_real_landau.sql
+|   0007_grey_mac_gargan.sql
+|   0008_superb_silver_centurion.sql
+|   0009_faithful_sally_floyd.sql
+|   0010_nappy_psynapse.sql
+|   0011_real_loki.sql
+|   0012_add_share_events.sql
+|   0013_price_on_request.sql
+|   0014_add_orders_artwork_active_unique.sql
+|   0015_add_artist_updated_at.sql
+|   0016_add-auction-and-exhibition-slugs.sql
+|   0017_add_user_approval_status.sql
+|   
+\---meta
+        0000_snapshot.json
+        0001_snapshot.json
+        0002_snapshot.json
+        0003_snapshot.json
+        0004_snapshot.json
+        0005_snapshot.json
+        0006_snapshot.json
+        0007_snapshot.json
+        0008_snapshot.json
+        0009_snapshot.json
+        0010_snapshot.json
+        0011_snapshot.json
+        0012_snapshot.json
+        0013_snapshot.json
+        0014_snapshot.json
+        0015_snapshot.json
+        0016_snapshot.json
+        0017_snapshot.json
+        _journal.json
+        
+ 
+ 
+=== Árvore da pasta: script === 
+Folder PATH listing for volume Windows
+Volume serial number is 00000084 F6B2:55A9
+C:\MEUSPROGRAMAS\HTDOCS\ART-WORLD-HUB\SCRIPT
+|   backfill-artwork-variants.ts
+|   build.ts
+|   check-deploy-freshness.mjs
+|   check-trivyignore-expiry.mjs
+|   decision-log.mjs
+|   gated-paths.mjs
+|   partition-trivy.mjs
+|   pr-contract.mjs
+|   setup-dev.sh
+|   
+\---__tests__
+        check-deploy-freshness.test.ts
+        check-trivyignore-expiry.test.ts
+        decision-log.test.ts
+        gated-paths.test.ts
+        partition-trivy.test.ts
+        pr-contract.test.ts
+        
+ 
+ 
+=== Árvore da pasta: shared === 
+Folder PATH listing for volume Windows
+Volume serial number is 0000001E F6B2:55A9
+C:\MEUSPROGRAMAS\HTDOCS\ART-WORLD-HUB\SHARED
+|   artist-slug.ts
+|   artwork-slug.ts
+|   auction-slug.ts
+|   curator-gallery-slug.ts
+|   faqs.ts
+|   responsive-image.ts
+|   schema.ts
+|   share-urls.ts
+|   
+\---models
+        auth.ts
+        
+ 
+ 

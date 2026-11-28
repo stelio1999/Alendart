@@ -1,0 +1,209 @@
+name: Documentation Agent
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 8 * * 1'   # Weekly Monday 08:00 UTC
+  workflow_dispatch:
+
+jobs:
+  # --- ENFORCE MODE: Runs on PRs using Claude to analyze the diff ---
+  enforce:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Check for credentials
+        id: check-key
+        env:
+          HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+          IS_FORK: ${{ github.event.pull_request.head.repo.fork }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -euo pipefail
+          echo "has_key=$HAS_KEY" >> "$GITHUB_OUTPUT"
+
+          if [ "$HAS_KEY" = "true" ]; then
+            exit 0
+          fi
+
+          # No credential. Two cases, and only one of them is a mistake.
+          #
+          # Fork PRs and Dependabot cannot read repository secrets at all — GitHub
+          # withholds them from untrusted heads, and Dependabot runs against its own
+          # separate store. Failing those would block every external contribution and
+          # every dependency bump. Note that Dependabot needs its own check: its
+          # branches are same-repo, so head.repo.fork is false and the fork test
+          # alone does not cover it.
+          if [ "$IS_FORK" = "true" ] || [ "$ACTOR" = "dependabot[bot]" ]; then
+            echo "::notice::Secrets unavailable for this PR source. Documentation rules are enforced by the audit job after merge."
+            exit 0
+          fi
+
+          # Same-repo PR with no credential is a misconfiguration, and this check
+          # used to pass anyway (#760). A check that reports success without running
+          # is worse than no check.
+          echo "::error::CLAUDE_CODE_OAUTH_TOKEN is not set. The Documentation Agent cannot run, and will not report success without running (#760)."
+          exit 1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.check-key.outputs.has_key == 'true'
+        with:
+          fetch-depth: 0
+
+      - name: Run Documentation Agent (Enforce)
+        if: steps.check-key.outputs.has_key == 'true'
+        uses: anthropics/claude-code-action@56cf60fde42f7b19c3abfd5c9c48b69a1288461f # v1
+        with:
+          prompt: |
+            You are the ArtVerse Documentation Agent in ENFORCE mode.
+            Read specs/DOC-AGENT-SPEC.md for the full rule set, then analyze this PR.
+
+            Check these rules against the PR diff:
+            - C-001: PR adds a migration → specs/architecture/DATA-MODEL.md must be updated or ADR linked
+            - C-002: PR adds a new Express route → feature spec must exist or be updated
+            - C-003: PR changes CLAUDE.md → a new file under specs/decisions/log/ is required (DECISION-LOG.md is frozen; never a row there)
+            - C-004: PR title has "breaking-change" → ADR must be linked in description
+            - C-005: Bug files with status Open >30 days need a ## Workaround section
+            - S-001 to S-006: Required files must exist
+            - Q-001 to Q-004: Quality checks on any spec files in the diff
+
+            Post all findings as WARNINGS (not errors) — enforcement is not active yet.
+            If a PR label matches "docs-skip: XX-NNN", skip that rule.
+
+            Use this output format for your comment:
+
+            ## 📋 Documentation Agent Report
+
+            | Severity | Count |
+            |---|---|
+            | 🟡 Warnings | N |
+            | 🟢 Info | M |
+
+            ### Warnings
+            - [ ] [RULE-ID] Description
+
+            ### Info
+            - [RULE-ID] Observation
+
+            ---
+            _Documentation Agent · [View Full Spec](specs/DOC-AGENT-SPEC.md)_
+
+            If no issues found, just say:
+            ## 📋 Documentation Agent Report
+            ✅ All documentation rules pass. No issues found.
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          use_sticky_comment: true
+          # Without this the job runs and publishes nothing (#764). The action has two
+          # modes: tag mode creates a tracking comment before the run and updates it
+          # after, and prompt mode — what a `prompt:` input on a `pull_request` event
+          # gives you — creates no comment at all. `use_sticky_comment` governs how many
+          # comments the action posts, not whether one exists, so in prompt mode it has
+          # nothing to stick to and the agent is left to publish the verdict itself.
+          # That call is denied: every run since #761 shows exactly
+          # `permission_denials_count: 1` and exactly zero comments.
+          #
+          # `track_progress` forces tag mode, so the *action* owns the comment and the
+          # agent cannot silently fail to post it — the same move as #771, which took the
+          # label lifecycle out of the agent's hands for the same reason.
+          #
+          # Requires the event to be one of opened/synchronize/ready_for_review/
+          # reopened/labeled; this workflow triggers on the first, second and fourth.
+          track_progress: true
+
+  # --- AUDIT MODE: Runs on push to main, weekly schedule, or manual trigger ---
+  audit:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Run Documentation Audit
+        id: audit
+        run: |
+          REPORT=$(.github/scripts/doc-audit.sh 2>&1) || true
+          echo "report<<AUDIT_EOF" >> "$GITHUB_OUTPUT"
+          echo "$REPORT" >> "$GITHUB_OUTPUT"
+          echo "AUDIT_EOF" >> "$GITHUB_OUTPUT"
+
+          # Count findings
+          ERRORS=$(echo "$REPORT" | grep -cE '^\- \[ \] \[(S|C)-' || true)
+          WARNINGS=$(echo "$REPORT" | grep -cE '^\- \[ \] \[ST-' || true)
+          INFOS=$(echo "$REPORT" | grep -cE '^\- \[Q-' || true)
+          ERRORS=${ERRORS:-0}
+          WARNINGS=${WARNINGS:-0}
+          INFOS=${INFOS:-0}
+          echo "errors=$ERRORS" >> "$GITHUB_OUTPUT"
+          echo "warnings=$WARNINGS" >> "$GITHUB_OUTPUT"
+          echo "infos=$INFOS" >> "$GITHUB_OUTPUT"
+          echo "has_findings=$( [ $((ERRORS + WARNINGS + INFOS)) -gt 0 ] && echo true || echo false )" >> "$GITHUB_OUTPUT"
+
+      # Single rolling audit issue model — see #415.
+      # At most one open `docs-audit` issue exists at any time. Each audit
+      # run either updates that issue (with findings) or closes it (when clean).
+      - name: Find existing rolling audit issue
+        id: find-existing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXISTING=$(gh issue list --label "docs-audit" --state open --limit 1 --json number --jq '.[0].number // empty')
+          echo "existing=$EXISTING" >> "$GITHUB_OUTPUT"
+          if [ -n "$EXISTING" ]; then
+            echo "Found existing rolling audit issue: #$EXISTING"
+          else
+            echo "No existing rolling audit issue."
+          fi
+
+      - name: Comment on existing audit issue (findings + existing)
+        if: steps.audit.outputs.has_findings == 'true' && steps.find-existing.outputs.existing != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXISTING: ${{ steps.find-existing.outputs.existing }}
+          AUDIT_REPORT: ${{ steps.audit.outputs.report }}
+        run: |
+          gh issue comment "$EXISTING" --body "$AUDIT_REPORT"
+          echo "Posted audit report comment on existing issue #$EXISTING"
+
+      - name: Create rolling audit issue (findings + no existing)
+        if: steps.audit.outputs.has_findings == 'true' && steps.find-existing.outputs.existing == ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AUDIT_REPORT: ${{ steps.audit.outputs.report }}
+          REPO_OWNER: ${{ github.repository_owner }}
+        run: |
+          gh issue create \
+            --title "📋 Docs Audit (rolling)" \
+            --label "docs-audit" \
+            --assignee "$REPO_OWNER" \
+            --body "$AUDIT_REPORT"
+          echo "Created new rolling audit issue."
+
+      - name: Close audit issues when audit is clean
+        if: steps.audit.outputs.has_findings == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Close ALL open docs-audit issues — defensive against races or
+          # leftover duplicates from before the dedup fix landed.
+          OPEN=$(gh issue list --label "docs-audit" --state open --limit 100 --json number --jq '.[].number')
+          if [ -z "$OPEN" ]; then
+            echo "✅ Documentation audit passed with no findings (nothing to close)."
+            exit 0
+          fi
+          for n in $OPEN; do
+            echo "Closing #$n (audit is now clean)"
+            gh issue close "$n" --comment "✅ Documentation audit is now clean. Auto-closed by doc-agent workflow."
+          done
