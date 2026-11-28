@@ -58,7 +58,7 @@ app.use(
           },
         }
         : false,
-    // AlenDartpublishes art / blog / exhibition content explicitly intended
+    //Alem Dart publishes art / blog / exhibition content explicitly intended
     // to be shared and embedded across the web (Facebook OG previews, Pinterest
     // saves, blog hotlinks). Helmet's default `same-origin` blocks all of
     // those use cases. Sensitive endpoints (admin APIs, mutations) are auth-

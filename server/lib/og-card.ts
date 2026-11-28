@@ -4,7 +4,7 @@ import { isCloudinaryPublicId } from "../../shared/cloudinary-url";
 const WIDTH = 1200;
 const HEIGHT = 630;
 
-// AlenDartbrand orange (matches client/src/index.css primary, CLAUDE.md spec).
+//Alem Dart brand orange (matches client/src/index.css primary, CLAUDE.md spec).
 const BRAND_PRIMARY = "#F97316";
 
 export interface OgCardInput {
@@ -82,7 +82,7 @@ function wrapText(text: string, maxChars: number, maxLines: number): string[] {
 }
 
 /**
- * Full AlenDartbrand mark — diamond + V icon + "vernis9.art" wordmark.
+ * FullAlem Dart brand mark — diamond + V icon + "vernis9.art" wordmark.
  * Mirrors the in-app `<Vernis9Logo showWordmark />` (260×60 viewBox). Strokes
  * forced to white (the in-app version uses currentColor, which is meaningless
  * in a standalone SVG passed to sharp). Brand-orange accent on vertex dots

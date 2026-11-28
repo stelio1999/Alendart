@@ -93,4 +93,4 @@ Both are useful. `release-{N}` tags enable fast rollback to any deployment. `vX.
 | v1.3.0 | 2026-02-24 | Published app update |
 | v2.0.0 | 2026-03-11 | Full CI/CD pipeline (11 steps), testing, migrations, rollback, Telegram notifications |
 | v2.1.0 | 2026-03-14 | Email login, security hardening (P0+P1), profile pictures, release management, postmortem workflow |
-| v3.0.0 | 2026-03-29 | Full UI redesign, AlenDartrebrand, newsletter, privacy/terms pages, immersive 3D gallery |
+| v3.0.0 | 2026-03-29 | Full UI redesign,Alem Dart rebrand, newsletter, privacy/terms pages, immersive 3D gallery |

@@ -963,7 +963,7 @@ Keep the summary clear and actionable.`,
           role: "user",
           content: {
             type: "text",
-            text: `Write a professional artist biography for ${args.name} to display on their AlenDartprofile.
+            text: `Write a professional artist biography for ${args.name} to display on theirAlem Dart profile.
 
 ${args.specialization ? `Specialization: ${args.specialization}` : ""}
 ${args.country ? `Based in: ${args.country}` : ""}

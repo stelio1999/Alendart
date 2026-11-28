@@ -80,7 +80,7 @@ export default function ExhibitionDetail({
 
   return (
     <div className={`flex flex-col ${isImmersive ? "h-screen" : viewMode === "3d" ? "h-[calc(100vh-4rem)]" : "min-h-[calc(100vh-4rem)]"}`}>
-      <Helmet><title>{`${gallery.name} — AlenDartExhibition`}</title></Helmet>
+      <Helmet><title>{`${gallery.name} —Alem Dart Exhibition`}</title></Helmet>
            {isImmersive && (
         <Button
           size="icon"

@@ -309,7 +309,7 @@ describe("resolveMetaTags — /artists/:slug richer Person schema (issue #538)",
     expect(person.nationality).toBeUndefined();
   });
 
-  it("cross-references the AlenDartOrganization via worksFor.@id", async () => {
+  it("cross-references theAlem Dart Organization via worksFor.@id", async () => {
     setMockArtist(baseArtist());
     const meta = await resolveMetaTags("/artists/alexandra-constantin-alex0001");
     const person = findLd(meta.jsonLd, "Person")!;
@@ -578,7 +578,7 @@ describe("resolveMetaTags — /curator-gallery/:id (issue #569)", () => {
     expect(meta.ogImage.startsWith("http")).toBe(true);
   });
 
-  it("title contains the gallery name and AlenDartbrand", async () => {
+  it("title contains the gallery name andAlem Dart brand", async () => {
     mockStorageState.curatorGallery = baseGallery();
     const meta = await resolveMetaTags("/curator-gallery/gallery-1");
     expect(meta.title).toContain("Spring Exhibition 2026");
@@ -624,7 +624,7 @@ describe("resolveMetaTags — /exhibitions/:slug (issue #509)", () => {
     };
   }
 
-  it("emits Event JSON-LD with virtual location and AlenDartas organizer", async () => {
+  it("emits Event JSON-LD with virtual location andAlem Dart as organizer", async () => {
     mockStorageState.curatorGalleryBySlug = baseGallery();
     const meta = await resolveMetaTags("/exhibitions/spring-exhibition-gallery1");
     const event = findLd(meta.jsonLd, "Event");

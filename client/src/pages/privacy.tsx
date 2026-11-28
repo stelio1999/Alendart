@@ -12,7 +12,7 @@ export default function Privacy() {
           <section>
             <h2 className="font-serif text-2xl font-semibold">1. Responsável pelo Tratamento</h2>
             <p>
-              A AlenDart("nós", "nosso") é o responsável pelo tratamento dos
+              AAlem Dart ("nós", "nosso") é o responsável pelo tratamento dos
               teus dados pessoais. Se tiveres alguma questão sobre esta Política
               de Privacidade ou sobre as nossas práticas de tratamento de dados,
               contacta-nos através de:
@@ -155,7 +155,7 @@ export default function Privacy() {
               Podemos actualizar esta Política de Privacidade periodicamente.
               As alterações materiais serão comunicadas por email ou através de
               um aviso destacado na plataforma. A tua utilização continuada da
-              AlenDartapós as alterações constitui aceitação da política
+             Alem Dart após as alterações constitui aceitação da política
               actualizada.
             </p>
           </section>

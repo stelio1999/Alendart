@@ -400,7 +400,7 @@ These issues can be worked on in parallel once the public shell, top nav, and fo
 - `client/src/components/footer.tsx` — brand name
 - All page components with hardcoded "ArtVerse" references
 
-**Brand name:** AlenDart(from "vernissage" — art gallery opening night). See NAMING-SPEC.md.
+**Brand name:**Alem Dart (from "vernissage" — art gallery opening night). See NAMING-SPEC.md.
 
 ---
 

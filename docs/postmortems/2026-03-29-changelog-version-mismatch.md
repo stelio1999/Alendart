@@ -23,7 +23,7 @@ incident_state_doc: "Conversation context during v3.0.0 release deployment"
 
 ## Executive Summary
 
-After deploying v3.0.0 (the AlenDartrebrand) to production, the `/changelog` page and `/api/version` endpoint continued to show v2.7.0 and the old "ArtVerse" branding. The root cause was a sequencing gap in the release process: the CHANGELOG.md was updated *after* the Docker image was built and tagged, so the v3.0.0 image was baked with the stale v2.7.0 changelog. The most important preventive action is to ensure CHANGELOG.md is updated *before* tagging a release, not after.
+After deploying v3.0.0 (theAlem Dart rebrand) to production, the `/changelog` page and `/api/version` endpoint continued to show v2.7.0 and the old "ArtVerse" branding. The root cause was a sequencing gap in the release process: the CHANGELOG.md was updated *after* the Docker image was built and tagged, so the v3.0.0 image was baked with the stale v2.7.0 changelog. The most important preventive action is to ensure CHANGELOG.md is updated *before* tagging a release, not after.
 
 ---
 

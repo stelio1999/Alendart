@@ -19,7 +19,7 @@ export default function Terms() {
               concordas em ficar vinculado a estes Termos.
             </p>
             <p>
-              A AlenDarté operada a partir dos Países Baixos, dentro da União
+              AAlem Dart é operada a partir dos Países Baixos, dentro da União
               Europeia. Estes Termos são regidos pela lei neerlandesa e pelos
               regulamentos aplicáveis da UE.
             </p>
@@ -50,10 +50,10 @@ export default function Terms() {
           <section>
             <h2 className="font-serif text-2xl font-semibold">4. Contas de Artista e Conteúdo</h2>
             <p>
-              Os artistas que criam perfis e carregam obras na AlenDartmantêm a
+              Os artistas que criam perfis e carregam obras naAlem Dart mantêm a
               plena propriedade e os direitos de propriedade intelectual sobre
               as suas obras originais. Ao carregares conteúdo, concedes à
-              AlenDartuma licença não exclusiva, mundial e isenta de royalties
+             Alem Dart uma licença não exclusiva, mundial e isenta de royalties
               para apresentar, reproduzir e distribuir o teu conteúdo dentro da
               plataforma com o objectivo de operar a galeria, o mercado e
               actividades promocionais.
@@ -69,13 +69,13 @@ export default function Terms() {
           <section>
             <h2 className="font-serif text-2xl font-semibold">5. Compras e Transacções</h2>
             <p>
-              A AlenDartfacilita transacções entre compradores e artistas.
+              AAlem Dart facilita transacções entre compradores e artistas.
               Quando compras uma obra:
             </p>
             <ul className="list-disc pl-6 space-y-1">
               <li>Todos os preços são apresentados na moeda indicada no anúncio</li>
               <li>Celebras uma transacção directa com o artista</li>
-              <li>A AlenDartactua como intermediária para facilitar a comunicação e o acompanhamento da encomenda</li>
+              <li>AAlem Dart actua como intermediária para facilitar a comunicação e o acompanhamento da encomenda</li>
               <li>O envio, embalagem e entrega física da obra são da responsabilidade do artista</li>
             </ul>
             <p>
@@ -130,7 +130,7 @@ export default function Terms() {
             <p>
               A plataforma Alem Dart, incluindo o seu design, código, marca e
               conteúdo original (excluindo as obras carregadas pelos
-              utilizadores), é propriedade da AlenDarte está protegida por
+              utilizadores), é propriedade daAlem Dart e está protegida por
               direitos de autor e leis de propriedade intelectual. Não podes
               reproduzir, distribuir ou criar obras derivadas do conteúdo da
               plataforma sem a nossa autorização expressa por escrito.
@@ -140,7 +140,7 @@ export default function Terms() {
           <section>
             <h2 className="font-serif text-2xl font-semibold">10. Limitação de Responsabilidade</h2>
             <p>
-              Na máxima medida permitida pela lei aplicável, a AlenDartnão será
+              Na máxima medida permitida pela lei aplicável, aAlem Dart não será
               responsável por quaisquer danos indirectos, incidentais,
               especiais, consequenciais ou punitivos decorrentes da tua
               utilização da plataforma. Isto inclui, mas não se limita a, perda

@@ -14,7 +14,7 @@ export const FAQS: Faq[] = [
   {
     question: "O que é o Alem Dart?",
     answer:
-      "O AlenDarté uma galeria de arte virtual e mercado onde pode explorar obras originais num museu 3D imersivo e ligar-se directamente aos artistas por trás delas.",
+      "OAlem Dart é uma galeria de arte virtual e mercado onde pode explorar obras originais num museu 3D imersivo e ligar-se directamente aos artistas por trás delas.",
   },
   {
     question: "Quem pode vender arte no Alem Dart?",
@@ -22,14 +22,14 @@ export const FAQS: Faq[] = [
       "Qualquer artista com um perfil verificado pode listar obras originais, gravuras e edições. Os artistas mantêm controlo total do seu catálogo e dos seus preços.",
   },
   {
-    question: "O AlenDartcobra comissão?",
+    question: "OAlem Dart cobra comissão?",
     answer:
-      "Não. O AlenDartnão cobra comissão sobre as vendas \u2014 os artistas ficam com 100% do preço de venda.",
+      "Não. OAlem Dart não cobra comissão sobre as vendas \u2014 os artistas ficam com 100% do preço de venda.",
   },
   {
     question: "Como compro uma obra?",
     answer:
-      "O AlenDartnão intermedeia vendas. Quando encontrar uma peça do seu interesse, contacte o artista através da plataforma \u2014 ele combina consigo o pagamento e o envio directamente.",
+      "OAlem Dart não intermedeia vendas. Quando encontrar uma peça do seu interesse, contacte o artista através da plataforma \u2014 ele combina consigo o pagamento e o envio directamente.",
   },
   {
     question: "Como é feito o envio da obra?",

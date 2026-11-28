@@ -6,7 +6,7 @@
 
 ## Summary
 
-Prepare AlenDartfor search engine discovery and social sharing. The site is a client-side SPA served by Express — crawlers currently see identical HTML for every route. This spec adds the infrastructure needed for Google, Bing, and social platforms to properly index and display each page.
+PrepareAlem Dart for search engine discovery and social sharing. The site is a client-side SPA served by Express — crawlers currently see identical HTML for every route. This spec adds the infrastructure needed for Google, Bing, and social platforms to properly index and display each page.
 
 ## Current State (Audit)
 
@@ -177,19 +177,19 @@ Modify `server/static.ts` to intercept known routes, look up data, and replace p
 
 | Route Pattern | Title | Description | Image | OG Type |
 |---|---|---|---|---|
-| `/` | AlenDart- Virtual Art Gallery & Marketplace | (site description) | /og-default.jpg | website |
-| `/artists/:id` | {artist.name} - AlenDart| {artist.bio, truncated 160 chars} | {artist.avatarUrl} | profile |
-| `/blog/:id` | {post.title} - AlenDartBlog | {post.excerpt, truncated 160 chars} | {post.coverImageUrl} | article |
-| `/store` | Art Store - AlenDart| Browse and purchase original artworks... | /og-default.jpg | website |
-| `/gallery` | 3D Virtual Gallery - AlenDart| Explore our immersive 3D museum... | /og-default.jpg | website |
-| `/exhibitions` | Exhibitions - AlenDart| Curated exhibitions featuring... | /og-default.jpg | website |
-| `/auctions` | Auctions - AlenDart| Bid on exclusive artworks... | /og-default.jpg | website |
-| `/artists` | Artists - AlenDart| Discover talented artists... | /og-default.jpg | website |
-| `/blog` | Blog - AlenDart| Art world insights and stories... | /og-default.jpg | website |
-| (all other) | AlenDart- Virtual Art Gallery & Marketplace | (site description) | /og-default.jpg | website |
+| `/` |Alem Dart - Virtual Art Gallery & Marketplace | (site description) | /og-default.jpg | website |
+| `/artists/:id` | {artist.name} -Alem Dart | {artist.bio, truncated 160 chars} | {artist.avatarUrl} | profile |
+| `/blog/:id` | {post.title} -Alem Dart Blog | {post.excerpt, truncated 160 chars} | {post.coverImageUrl} | article |
+| `/store` | Art Store -Alem Dart | Browse and purchase original artworks... | /og-default.jpg | website |
+| `/gallery` | 3D Virtual Gallery -Alem Dart | Explore our immersive 3D museum... | /og-default.jpg | website |
+| `/exhibitions` | Exhibitions -Alem Dart | Curated exhibitions featuring... | /og-default.jpg | website |
+| `/auctions` | Auctions -Alem Dart | Bid on exclusive artworks... | /og-default.jpg | website |
+| `/artists` | Artists -Alem Dart | Discover talented artists... | /og-default.jpg | website |
+| `/blog` | Blog -Alem Dart | Art world insights and stories... | /og-default.jpg | website |
+| (all other) |Alem Dart - Virtual Art Gallery & Marketplace | (site description) | /og-default.jpg | website |
 
 **Step 3 — Default OG image:**
-- Create `/client/public/og-default.jpg` — a 1200x630 branded image (the standard OG image size) with the AlenDartlogo and tagline. Used when no specific image is available.
+- Create `/client/public/og-default.jpg` — a 1200x630 branded image (the standard OG image size) with theAlem Dart logo and tagline. Used when no specific image is available.
 
 **Step 4 — `react-helmet-async` for client-side navigation:**
 - Install `react-helmet-async`
@@ -267,7 +267,7 @@ re-emitting the whole Organization object on every page.
   ]
 }
 ```
-FAQ copy is hard-coded in `shared/faqs.ts` (6 entries covering what AlenDartis, who can sell, commission policy, how to buy, shipping, and — as of #539 — one naming a specific artist for an SEO campaign). Both the server (JSON-LD in `server/meta.ts`) and the client (visible accordion section on the homepage) import from this single source of truth. Google's FAQPage rich-result guidelines require that the Q&A content be visible on the page, so the accordion is not optional — keep it in sync with the schema. Changes to FAQ copy require a PR — there is no admin UI.
+FAQ copy is hard-coded in `shared/faqs.ts` (6 entries covering whatAlem Dart is, who can sell, commission policy, how to buy, shipping, and — as of #539 — one naming a specific artist for an SEO campaign). Both the server (JSON-LD in `server/meta.ts`) and the client (visible accordion section on the homepage) import from this single source of truth. Google's FAQPage rich-result guidelines require that the Q&A content be visible on the page, so the accordion is not optional — keep it in sync with the schema. Changes to FAQ copy require a PR — there is no admin UI.
 
 A `Faq` entry may carry an optional `link: { text, href }`, rendered by the homepage accordion as a `wouter` `<Link>` appended after the answer text. `text` should be an exact-match keyword (typically a full name) for internal-linking SEO value, not generic text like "click here" — the whole point of adding it. `server/meta.ts`'s FAQPage JSON-LD only emits `answer` as the `Answer.text` (schema.org's `Answer` is plain text; the link carries no JSON-LD-visible weight, only in-page crawlable HTML). The Alexandra Constantin entry hard-codes her real profile slug (`alexandra-constantin-4493f600`, matching the id from #535) directly in `shared/faqs.ts` rather than through a "featured artist" config — this is a one-off, named campaign per the parent Ultraplan (#363), not a general mechanism, and an artist rename still resolves correctly because `/artists/:slug` 301s retired slugs (#537).
 

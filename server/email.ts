@@ -72,7 +72,7 @@ export async function sendMagicLinkEmail(
         Este link expira em 1 hora. Se não solicitou este email, pode ignorá-lo em segurança.
       </p>
       <p style="color: #999; font-size: 12px; margin-top: 30px;">
-        AlenDart— Descubra. Coleccione. Crie.
+       Alem Dart — Descubra. Coleccione. Crie.
       </p>
     </div>
   `;

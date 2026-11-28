@@ -95,7 +95,7 @@ const STATIC_ROUTES: Record<string, Pick<MetaTags, "title" | "ogType"> & { descr
     title: "Exposições — Alem Dart",
     ogType: "website",
     description:
-      "Exposições curadas no AlenDart— colecções temáticas com artistas internacionais. Descubra o que está em cartaz e o que vem a seguir.",
+      "Exposições curadas noAlem Dart — colecções temáticas com artistas internacionais. Descubra o que está em cartaz e o que vem a seguir.",
   },
   "/store": {
     title: "Loja de Arte — Alem Dart",
@@ -125,19 +125,19 @@ const STATIC_ROUTES: Record<string, Pick<MetaTags, "title" | "ogType"> & { descr
     title: "Registo de Alterações — Alem Dart",
     ogType: "website",
     description:
-      "O que há de novo no AlenDart— notas de lançamento com funcionalidades, melhorias e correcções publicadas na plataforma.",
+      "O que há de novo noAlem Dart — notas de lançamento com funcionalidades, melhorias e correcções publicadas na plataforma.",
   },
   "/privacy": {
     title: "Política de Privacidade — Alem Dart",
     ogType: "website",
     description:
-      "Política de privacidade do AlenDart— como recolhemos, usamos e protegemos os seus dados pessoais, e os seus direitos como utilizador.",
+      "Política de privacidade doAlem Dart — como recolhemos, usamos e protegemos os seus dados pessoais, e os seus direitos como utilizador.",
   },
   "/terms": {
     title: "Termos de Serviço — Alem Dart",
     ogType: "website",
     description:
-      "Termos de serviço do AlenDart— as regras para usar a plataforma como visitante, comprador ou artista.",
+      "Termos de serviço doAlem Dart — as regras para usar a plataforma como visitante, comprador ou artista.",
   },
 };
 
@@ -423,7 +423,7 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
           "Curador";
         const rawDescription =
           gallery.description ||
-          `Exposição curada por ${curatorName} no AlenDart— ${gallery.artworks.length} obras.`;
+          `Exposição curada por ${curatorName} noAlem Dart — ${gallery.artworks.length} obras.`;
         const description = rawDescription.slice(0, 160);
         const heroImage = gallery.artworks[0]?.imageUrl;
         const image = heroImage ? toAbsoluteUrl(heroImage) : DEFAULT_OG_IMAGE;
@@ -487,7 +487,7 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
           "Curador";
         const rawDescription =
           gallery.description ||
-          `Exposição curada por ${curatorName} no AlenDart— ${gallery.artworks.length} obras.`;
+          `Exposição curada por ${curatorName} noAlem Dart — ${gallery.artworks.length} obras.`;
         const description = rawDescription.slice(0, 160);
         const heroImage = gallery.artworks[0]?.imageUrl;
         const image = heroImage ? toAbsoluteUrl(heroImage) : DEFAULT_OG_IMAGE;
