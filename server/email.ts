@@ -4,7 +4,7 @@
 function getBrevoConfig() {
   const apiKey = process.env.BREVO_API_KEY;
   const fromEmail = process.env.BREVO_FROM_EMAIL;
-  const fromName = process.env.BREVO_FROM_NAME || "ArtVerse";
+  const fromName = process.env.BREVO_FROM_NAME || "Alem Dart";
 
   if (!apiKey || !fromEmail) {
     throw new Error("BREVO_API_KEY ou BREVO_FROM_EMAIL não configurados no .env");
