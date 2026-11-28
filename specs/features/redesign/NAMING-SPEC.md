@@ -120,7 +120,7 @@ Worth considering if .nl could be acquired:
 **Primary domain:** **vernis9.art**
 **Decided:** 2026-03-28
 
-### WhyAlem Dart
+### Why Alem Dart
 
 - **"Vernis"** — from *vernissage*, the French term for an art gallery opening night (literally "varnishing day"). A deeply art-world insider word.
 - **"9"** — adds uniqueness, ensures domain availability, and keeps it short (7 chars).
@@ -131,7 +131,7 @@ Worth considering if .nl could be acquired:
 
 | Domain | Status |
 |--------|--------|
-|Alem Dart.art | AVAILABLE |
+| Alem Dart.art | AVAILABLE |
 
 ### Pricing (.art TLD)
 

@@ -261,7 +261,7 @@ re-emitting the whole Organization object on every page.
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What isAlem Dart?",
+      "name": "What is Alem Dart?",
       "acceptedAnswer": { "@type": "Answer", "text": "..." }
     }
   ]

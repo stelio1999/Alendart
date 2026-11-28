@@ -4,7 +4,7 @@
 function getBrevoConfig() {
   const apiKey = process.env.BREVO_API_KEY;
   const fromEmail = process.env.BREVO_FROM_EMAIL;
-  const fromName = process.env.BREVO_FROM_NAME || "Alem Dart";
+  const fromName = process.env.BREVO_FROM_NAME || " Alem Dart";
 
   if (!apiKey || !fromEmail) {
     throw new Error("BREVO_API_KEY ou BREVO_FROM_EMAIL não configurados no .env");
@@ -59,7 +59,7 @@ export async function sendMagicLinkEmail(
   const html = `
     <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 20px;">
       <h1 style="color: #1a1a2e; border-bottom: 2px solid #F97316; padding-bottom: 10px;">
-        Bem-vindo aoAlem Dart
+        Bem-vindo ao Alem Dart
       </h1>
       <p>Clique no botão abaixo para verificar o seu email e criar a sua conta:</p>
       <div style="text-align: center; margin: 30px 0;">
@@ -79,7 +79,7 @@ export async function sendMagicLinkEmail(
 
   await sendBrevoEmail({
     to: email,
-    subject: "Verifique o seu email -Alem Dart",
+    subject: "Verifique o seu email - Alem Dart",
     html,
   });
 }

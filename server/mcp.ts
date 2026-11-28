@@ -52,7 +52,7 @@ export function createMcpServer(userId: string, session: SessionRef = {}): McpSe
   mcp.resource(
     "all-artists",
     "vernis9://artists",
-    { description: "List all artists onAlem Dart" },
+    { description: "List all artists on Alem Dart" },
     async () => ({
       contents: [
         {
@@ -889,7 +889,7 @@ Write 2-3 paragraphs that capture the essence of the piece, its visual qualities
           role: "user",
           content: {
             type: "text",
-            text: `Draft a blog post for the artist ${args.artistName}'s profile onAlem Dart.
+            text: `Draft a blog post for the artist ${args.artistName}'s profile on Alem Dart.
 
 Topic: ${args.topic}
 ${args.tone ? `Tone: ${args.tone}` : "Tone: reflective and personal"}

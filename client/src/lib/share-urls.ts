@@ -9,7 +9,7 @@ export { buildShareUrl, buildNativeShareData, withUtm } from "@shared/share-urls
 
 /** Returns the share URL for an item, using the current window origin so each
  *  environment shares its own data (local → localhost, staging → staging,
- *  prod →Alem Dart.art). Strips query/hash from the user's session so we
+ *  prod → Alem Dart.art). Strips query/hash from the user's session so we
  *  share a clean canonical path, not whatever filters the user had open.
  *  Pass an explicit `path` when the share UI lives in a modal (e.g. the
  *  artwork-detail dialog) — `window.location.pathname` would point at the

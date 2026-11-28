@@ -111,7 +111,7 @@ export default function Store() {
 
   return (
     <div className="min-h-screen p-6 space-y-6">
-      <Helmet><title>Loja de Arte —Alem Dart</title></Helmet>
+      <Helmet><title>Loja de Arte — Alem Dart</title></Helmet>
       {/* Cabeçalho */}
       <div className="space-y-1">
         <h1 className="font-serif text-3xl font-bold">Loja de Arte</h1>

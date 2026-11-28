@@ -5,7 +5,7 @@
 # Called via sudo by staging/production users.
 #
 # Usage: sudo deploy-nginx-config <source-file> <config-name>
-# Example: sudo deploy-nginx-config /tmp/vernis9.artAlem Dart.art
+# Example: sudo deploy-nginx-config /tmp/vernis9.art Alem Dart.art
 #
 # Copies to /etc/nginx/sites-available/<name>, symlinks from sites-enabled,
 # tests config, and reloads nginx. Rolls back on failure.

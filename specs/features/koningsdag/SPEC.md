@@ -15,7 +15,7 @@ Single-screen landing page reached via a QR code at the Koningsdag flea market. 
 2. Enters an email and clicks **Send me the story**.
 3. Frontend validates with `/^[^\s@]+@[^\s@]+\.[^\s@]+$/`. If invalid → inline error: *"That doesn't look like an email."*
 4. Valid → `POST /api/newsletter/subscribe` with `{ email, source: "koningsdag-2026" }`.
-5. On 2xx → success panel renders (*Thank you. The story is on its way…*) and, after ~6 seconds, the page redirects to `/`. A manual "Back toAlem Dart.art" link is also shown.
+5. On 2xx → success panel renders (*Thank you. The story is on its way…*) and, after ~6 seconds, the page redirects to `/`. A manual "Back to Alem Dart.art" link is also shown.
 
 ## Visual design
 

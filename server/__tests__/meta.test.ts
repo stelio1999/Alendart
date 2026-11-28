@@ -160,7 +160,7 @@ describe("resolveMetaTags — /artworks/:slug (issue #503)", () => {
     expect(offer.priceCurrency).toBe("EUR");
     expect(offer.availability).toBe("https://schema.org/InStock");
 
-    expect(meta.title).toBe("Red Harbor Sunset by Ana Popescu —Alem Dart");
+    expect(meta.title).toBe("Red Harbor Sunset by Ana Popescu — Alem Dart");
     expect(meta.ogType).toBe("article");
   });
 
@@ -266,8 +266,8 @@ describe("resolveMetaTags — /artists/:slug Person.sameAs (issue #535)", () => 
   it("puts the artist's full name in the title and Person.name", async () => {
     setMockArtist(baseArtist());
     const meta = await resolveMetaTags("/artists/alexandra-constantin-alex0001");
-    expect(meta.title).toBe("Alexandra Constantin \u2014Alem Dart");
-    expect(meta.ogTitle).toBe("Alexandra Constantin \u2014Alem Dart");
+    expect(meta.title).toBe("Alexandra Constantin \u2014 Alem Dart");
+    expect(meta.ogTitle).toBe("Alexandra Constantin \u2014 Alem Dart");
     const person = findLd(meta.jsonLd, "Person")!;
     expect(person.name).toBe("Alexandra Constantin");
   });
@@ -446,7 +446,7 @@ describe("resolveMetaTags — ?artwork=<slug> modal-share variant (issue #569)",
   it("emits artwork-specific OG when ?artwork=<slug> is on a non-artwork path", async () => {
     setMockArtwork(baseArtwork());
     const meta = await resolveMetaTags("/store?artwork=red-harbor-sunset-aaaaaaaa");
-    expect(meta.title).toBe("Red Harbor Sunset by Ana Popescu —Alem Dart");
+    expect(meta.title).toBe("Red Harbor Sunset by Ana Popescu — Alem Dart");
     expect(meta.ogType).toBe("article");
     expect(findLd(meta.jsonLd, "VisualArtwork")).toBeDefined();
   });
@@ -463,7 +463,7 @@ describe("resolveMetaTags — ?artwork=<slug> modal-share variant (issue #569)",
     setMockArtwork(undefined);
     const meta = await resolveMetaTags("/store?artwork=missing");
     // Should resolve as plain /store (the static-route branch)
-    expect(meta.title).toBe("Art Store —Alem Dart");
+    expect(meta.title).toBe("Art Store — Alem Dart");
   });
 
   it("works on the gallery, artist, and curator-gallery parent paths too", async () => {

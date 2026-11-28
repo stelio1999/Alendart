@@ -174,7 +174,7 @@ export default function AuctionDetail({
  return (
     <div className="min-h-screen">
       <Helmet>
-        <title>{`${auction.artwork.title} — Leilão ao Vivo —Alem Dart`}</title>
+        <title>{`${auction.artwork.title} — Leilão ao Vivo — Alem Dart`}</title>
       </Helmet>
 
       <div className="mx-auto max-w-4xl px-4 py-6 sm:py-10 lg:px-8">
@@ -279,7 +279,7 @@ export default function AuctionDetail({
                 url={getCanonicalShareUrl()}
                 itemType="auction"
                 itemId={auction.id}
-                title={`${auction.artwork.title} — Leilão ao Vivo naAlem Dart`}
+                title={`${auction.artwork.title} — Leilão ao Vivo na Alem Dart`}
                 description={auction.artwork.description || undefined}
                 imageUrl={auction.artwork.imageUrl}
               />

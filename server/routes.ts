@@ -95,7 +95,7 @@ async function sendOrderNotificationEmail(
       <p style="color: #666; font-size: 14px; margin-top: 30px;">
         Por favor, prepare a obra para envio. Pode ver todas as suas encomendas no painel do artista.
       </p>
-      <p style="color: #999; font-size: 12px;">Esta é uma notificação automática doAlem Dart.</p>
+      <p style="color: #999; font-size: 12px;">Esta é uma notificação automática do Alem Dart.</p>
     </div>
   `;
 
@@ -146,7 +146,7 @@ async function sendBuyerConfirmationEmail(
       <p style="color: #666; font-size: 14px; margin-top: 30px;">
         The artist will prepare your artwork for shipping. You will be contacted if any additional information is needed.
       </p>
-      <p style="color: #999; font-size: 12px;">This is an automated confirmation fromAlem Dart.</p>
+      <p style="color: #999; font-size: 12px;">This is an automated confirmation from Alem Dart.</p>
     </div>
   `;
 
@@ -196,7 +196,7 @@ async function sendArtworkEnquiryEmail(
       <p style="color: #666; font-size: 14px; margin-top: 30px;">
         Responda directamente a este email para responder a ${escapeHtml(enquiry.name)}.
       </p>
-      <p style="color: #999; font-size: 12px;">Esta é uma notificação automática doAlem Dart.</p>
+      <p style="color: #999; font-size: 12px;">Esta é uma notificação automática do Alem Dart.</p>
     </div>
   `;
 

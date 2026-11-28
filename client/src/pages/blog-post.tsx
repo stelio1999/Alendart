@@ -60,7 +60,7 @@ export default function BlogPost({ params }: { params: { id: string } }) {
 
   return (
     <div className="min-h-screen p-6 max-w-3xl mx-auto space-y-6">
-      <Helmet><title>{`${post.title} — BlogAlem Dart`}</title></Helmet>
+      <Helmet><title>{`${post.title} — Blog Alem Dart`}</title></Helmet>
       <Button variant="ghost" size="sm" onClick={handleBack}>
         <ArrowLeft className="h-4 w-4 mr-2" />
         Voltar

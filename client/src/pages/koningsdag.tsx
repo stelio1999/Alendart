@@ -430,7 +430,7 @@ export default function Koningsdag() {
                   margin: "0 0 28px 0",
                 }}
               >
-                — Alexandra &amp;Alem Dart
+                — Alexandra &amp; Alem Dart
               </p>
               <a
                 href="/"
@@ -445,7 +445,7 @@ export default function Koningsdag() {
                   paddingBottom: 2,
                 }}
               >
-                Voltar aAlem Dart.art →
+                Voltar a Alem Dart.art →
               </a>
             </div>
           )}
@@ -528,7 +528,7 @@ export default function Koningsdag() {
             textTransform: "uppercase",
           }}
         >
-         Alem Dart.art
+          Alem Dart.art
         </span>
         <span
           style={{

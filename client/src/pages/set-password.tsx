@@ -56,7 +56,7 @@ export default function SetPassword() {
               <CheckCircle className="w-8 h-8 text-green-600" />
             </div>
             <CardTitle className="font-serif text-2xl">Está tudo pronto!</CardTitle>
-            <CardDescription>A redireccionar para aAlem Dart...</CardDescription>
+            <CardDescription>A redireccionar para a Alem Dart...</CardDescription>
           </CardHeader>
         ) : (
           <>

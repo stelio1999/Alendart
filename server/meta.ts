@@ -86,55 +86,55 @@ export function __resetHomeHeroCache(): void {
 const STATIC_ROUTES: Record<string, Pick<MetaTags, "title" | "ogType"> & { description?: string }> = {
   "/": { title: DEFAULT_TITLE, ogType: "website" },
   "/gallery": {
-    title: "Galeria Virtual 3D —Alem Dart",
+    title: "Galeria Virtual 3D — Alem Dart",
     ogType: "website",
     description:
-      "Caminhe pelo museu 3D imersivo doAlem Dart. Entre nas salas de cada artista e explore obras curadas num espaço de galeria virtual.",
+      "Caminhe pelo museu 3D imersivo do Alem Dart. Entre nas salas de cada artista e explore obras curadas num espaço de galeria virtual.",
   },
   "/exhibitions": {
-    title: "Exposições —Alem Dart",
+    title: "Exposições — Alem Dart",
     ogType: "website",
     description:
       "Exposições curadas no AlenDart— colecções temáticas com artistas internacionais. Descubra o que está em cartaz e o que vem a seguir.",
   },
   "/store": {
-    title: "Loja de Arte —Alem Dart",
+    title: "Loja de Arte — Alem Dart",
     ogType: "website",
     description:
-      "Compre obras originais directamente ao artista noAlem Dart. Pinturas, gravuras, escultura e mais — preços justos, sem intermediário de galeria.",
+      "Compre obras originais directamente ao artista no Alem Dart. Pinturas, gravuras, escultura e mais — preços justos, sem intermediário de galeria.",
   },
   "/auctions": {
-    title: "Leilões —Alem Dart",
+    title: "Leilões — Alem Dart",
     ogType: "website",
     description:
-      "Licitе obras exclusivas noAlem Dart. Leilões ao vivo de pinturas, escultura e edições limitadas de artistas emergentes e consagrados.",
+      "Licitе obras exclusivas no Alem Dart. Leilões ao vivo de pinturas, escultura e edições limitadas de artistas emergentes e consagrados.",
   },
   "/artists": {
-    title: "Artistas —Alem Dart",
+    title: "Artistas — Alem Dart",
     ogType: "website",
     description:
-      "Descubra artistas noAlem Dart. Navegue por perfis, veja portfólios e entre na sala de exposição 3D de cada artista.",
+      "Descubra artistas no Alem Dart. Navegue por perfis, veja portfólios e entre na sala de exposição 3D de cada artista.",
   },
   "/blog": {
-    title: "Blog —Alem Dart",
+    title: "Blog — Alem Dart",
     ogType: "website",
     description:
-      "Histórias, entrevistas e reflexões da comunidadeAlem Dart. Leia sobre os artistas, as obras e o mundo por trás delas.",
+      "Histórias, entrevistas e reflexões da comunidade Alem Dart. Leia sobre os artistas, as obras e o mundo por trás delas.",
   },
   "/changelog": {
-    title: "Registo de Alterações —Alem Dart",
+    title: "Registo de Alterações — Alem Dart",
     ogType: "website",
     description:
       "O que há de novo no AlenDart— notas de lançamento com funcionalidades, melhorias e correcções publicadas na plataforma.",
   },
   "/privacy": {
-    title: "Política de Privacidade —Alem Dart",
+    title: "Política de Privacidade — Alem Dart",
     ogType: "website",
     description:
       "Política de privacidade do AlenDart— como recolhemos, usamos e protegemos os seus dados pessoais, e os seus direitos como utilizador.",
   },
   "/terms": {
-    title: "Termos de Serviço —Alem Dart",
+    title: "Termos de Serviço — Alem Dart",
     ogType: "website",
     description:
       "Termos de serviço do AlenDart— as regras para usar a plataforma como visitante, comprador ou artista.",
@@ -242,11 +242,11 @@ function buildArtworkMetaFrom(artwork: {
   isForSale: boolean | null;
   artist: { name: string; slug: string; avatarUrl: string | null };
 }): MetaTags {
-  const rawDescription = artwork.description || `${artwork.title} de ${artwork.artist.name} noAlem Dart.`;
+  const rawDescription = artwork.description || `${artwork.title} de ${artwork.artist.name} no Alem Dart.`;
   const description = rawDescription.slice(0, 160);
   const image = toAbsoluteUrl(artwork.imageUrl);
   const artworkUrl = `${SITE_URL}/artworks/${artwork.slug}`;
-  const title = `${artwork.title} de ${artwork.artist.name} —Alem Dart`;
+  const title = `${artwork.title} de ${artwork.artist.name} — Alem Dart`;
   const priceNumber = Number(artwork.price);
   const hasValidPrice = Number.isFinite(priceNumber) && priceNumber > 0;
   const visualArtworkLd: Record<string, unknown> = {
@@ -356,7 +356,7 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
       if (artist) {
         const description = artist.bio
           ? artist.bio.slice(0, 160)
-          : `Explore as obras de ${artist.name} noAlem Dart.`;
+          : `Explore as obras de ${artist.name} no Alem Dart.`;
         const artistUrl = `${SITE_URL}/artists/${artist.slug}`;
         const sameAs = extractSameAs(artist.socialLinks);
         const personLd: Record<string, unknown> = {
@@ -373,9 +373,9 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
           ...(sameAs.length ? { sameAs } : {}),
         };
         return {
-          title: `${artist.name} —Alem Dart`,
+          title: `${artist.name} — Alem Dart`,
           description,
-          ogTitle: `${artist.name} —Alem Dart`,
+          ogTitle: `${artist.name} — Alem Dart`,
           ogDescription: description,
           ogType: "profile",
           ogUrl: artistUrl,
@@ -428,7 +428,7 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
         const heroImage = gallery.artworks[0]?.imageUrl;
         const image = heroImage ? toAbsoluteUrl(heroImage) : DEFAULT_OG_IMAGE;
         const galleryUrl = `${SITE_URL}/curator-gallery/${gallery.id}`;
-        const title = `${gallery.name} — ExposiçãoAlem Dart`;
+        const title = `${gallery.name} — Exposição Alem Dart`;
         const eventLd: Record<string, unknown> = {
           "@context": "https://schema.org",
           "@type": "ExhibitionEvent",
@@ -492,7 +492,7 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
         const heroImage = gallery.artworks[0]?.imageUrl;
         const image = heroImage ? toAbsoluteUrl(heroImage) : DEFAULT_OG_IMAGE;
         const galleryUrl = `${SITE_URL}/exhibitions/${gallery.slug}`;
-        const title = `${gallery.name} — ExposiçãoAlem Dart`;
+        const title = `${gallery.name} — Exposição Alem Dart`;
         const eventLd: Record<string, unknown> = {
           "@context": "https://schema.org",
           "@type": "Event",
@@ -550,11 +550,11 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
         const artwork = auction.artwork;
         const rawDescription =
           artwork.description ||
-          `Licite "${artwork.title}" de ${artwork.artist.name} — leilão ao vivo noAlem Dart.`;
+          `Licite "${artwork.title}" de ${artwork.artist.name} — leilão ao vivo no Alem Dart.`;
         const description = rawDescription.slice(0, 160);
         const image = toAbsoluteUrl(artwork.imageUrl);
         const auctionUrl = `${SITE_URL}/auctions/${auction.slug}`;
-        const title = `${artwork.title} — Leilão ao Vivo —Alem Dart`;
+        const title = `${artwork.title} — Leilão ao Vivo — Alem Dart`;
         const currentBidNumber = Number(auction.currentBid ?? auction.startingPrice);
         const hasValidBid = Number.isFinite(currentBidNumber) && currentBidNumber > 0;
         const now = new Date();
@@ -657,9 +657,9 @@ async function resolveMetaTags(url: string): Promise<MetaTags> {
           ...(post.coverImageUrl ? { image: toAbsoluteUrl(post.coverImageUrl) } : {}),
         };
                 return {
-          title: `${post.title} — BlogAlem Dart`,
+          title: `${post.title} — Blog Alem Dart`,
           description,
-          ogTitle: `${post.title} — BlogAlem Dart`,
+          ogTitle: `${post.title} — Blog Alem Dart`,
           ogDescription: description,
           ogType: "article",
           ogUrl: postUrl,

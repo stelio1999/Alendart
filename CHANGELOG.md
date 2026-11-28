@@ -229,12 +229,12 @@ _Nothing yet — all recent work included in v3.19.1 below._
 
 ### Changed
 - Remove color pallete chooser ([#314](https://github.com/ilv78/Art-World-Hub/issues/314))
-- Login with Oauth after migration toAlem Dart.art ([#308](https://github.com/ilv78/Art-World-Hub/issues/308))
+- Login with Oauth after migration to Alem Dart.art ([#308](https://github.com/ilv78/Art-World-Hub/issues/308))
 - 📋 Docs Audit: 2026-03-29 — 0 errors, 1 warnings, 0 info ([#300](https://github.com/ilv78/Art-World-Hub/issues/300))
 - Rebuild and redeploy production to fix stale CHANGELOG.md ([#297](https://github.com/ilv78/Art-World-Hub/issues/297))
 - Deploy smoke test: verify /api/version matches deployed tag ([#296](https://github.com/ilv78/Art-World-Hub/issues/296))
 - CI: validate CHANGELOG.md contains entry for release version before tagging ([#295](https://github.com/ilv78/Art-World-Hub/issues/295))
-- v3: Step 7 — Migrate production toAlem Dart.art domain ([#288](https://github.com/ilv78/Art-World-Hub/issues/288))
+- v3: Step 7 — Migrate production to Alem Dart.art domain ([#288](https://github.com/ilv78/Art-World-Hub/issues/288))
 - v3: Step 6 — Post-deploy verification ([#287](https://github.com/ilv78/Art-World-Hub/issues/287))
 - v3: Step 5 — Deploy to production ([#286](https://github.com/ilv78/Art-World-Hub/issues/286))
 - v3: Step 4 — Version bump to v3.0.0 ([#285](https://github.com/ilv78/Art-World-Hub/issues/285))
@@ -270,12 +270,12 @@ _Nothing yet — all recent work included in v3.19.1 below._
 
 ### Changed
 - Remove color pallete chooser ([#314](https://github.com/ilv78/Art-World-Hub/issues/314))
-- Login with Oauth after migration toAlem Dart.art ([#308](https://github.com/ilv78/Art-World-Hub/issues/308))
+- Login with Oauth after migration to Alem Dart.art ([#308](https://github.com/ilv78/Art-World-Hub/issues/308))
 - 📋 Docs Audit: 2026-03-29 — 0 errors, 1 warnings, 0 info ([#300](https://github.com/ilv78/Art-World-Hub/issues/300))
 - Rebuild and redeploy production to fix stale CHANGELOG.md ([#297](https://github.com/ilv78/Art-World-Hub/issues/297))
 - Deploy smoke test: verify /api/version matches deployed tag ([#296](https://github.com/ilv78/Art-World-Hub/issues/296))
 - CI: validate CHANGELOG.md contains entry for release version before tagging ([#295](https://github.com/ilv78/Art-World-Hub/issues/295))
-- v3: Step 7 — Migrate production toAlem Dart.art domain ([#288](https://github.com/ilv78/Art-World-Hub/issues/288))
+- v3: Step 7 — Migrate production to Alem Dart.art domain ([#288](https://github.com/ilv78/Art-World-Hub/issues/288))
 - v3: Step 6 — Post-deploy verification ([#287](https://github.com/ilv78/Art-World-Hub/issues/287))
 - v3: Step 5 — Deploy to production ([#286](https://github.com/ilv78/Art-World-Hub/issues/286))
 - v3: Step 4 — Version bump to v3.0.0 ([#285](https://github.com/ilv78/Art-World-Hub/issues/285))
@@ -310,12 +310,12 @@ _Nothing yet — all recent work included in v3.19.1 below._
 
 ### Changed
 - Remove color pallete chooser ([#314](https://github.com/ilv78/Art-World-Hub/issues/314))
-- Login with Oauth after migration toAlem Dart.art ([#308](https://github.com/ilv78/Art-World-Hub/issues/308))
+- Login with Oauth after migration to Alem Dart.art ([#308](https://github.com/ilv78/Art-World-Hub/issues/308))
 - 📋 Docs Audit: 2026-03-29 — 0 errors, 1 warnings, 0 info ([#300](https://github.com/ilv78/Art-World-Hub/issues/300))
 - Rebuild and redeploy production to fix stale CHANGELOG.md ([#297](https://github.com/ilv78/Art-World-Hub/issues/297))
 - Deploy smoke test: verify /api/version matches deployed tag ([#296](https://github.com/ilv78/Art-World-Hub/issues/296))
 - CI: validate CHANGELOG.md contains entry for release version before tagging ([#295](https://github.com/ilv78/Art-World-Hub/issues/295))
-- v3: Step 7 — Migrate production toAlem Dart.art domain ([#288](https://github.com/ilv78/Art-World-Hub/issues/288))
+- v3: Step 7 — Migrate production to Alem Dart.art domain ([#288](https://github.com/ilv78/Art-World-Hub/issues/288))
 - v3: Step 6 — Post-deploy verification ([#287](https://github.com/ilv78/Art-World-Hub/issues/287))
 - v3: Step 5 — Deploy to production ([#286](https://github.com/ilv78/Art-World-Hub/issues/286))
 - v3: Step 4 — Version bump to v3.0.0 ([#285](https://github.com/ilv78/Art-World-Hub/issues/285))
@@ -349,12 +349,12 @@ _Nothing yet — all recent work included in v3.19.1 below._
 
 ### Changed
 - Remove color pallete chooser ([#314](https://github.com/ilv78/Art-World-Hub/issues/314))
-- Login with Oauth after migration toAlem Dart.art ([#308](https://github.com/ilv78/Art-World-Hub/issues/308))
+- Login with Oauth after migration to Alem Dart.art ([#308](https://github.com/ilv78/Art-World-Hub/issues/308))
 - 📋 Docs Audit: 2026-03-29 — 0 errors, 1 warnings, 0 info ([#300](https://github.com/ilv78/Art-World-Hub/issues/300))
 - Rebuild and redeploy production to fix stale CHANGELOG.md ([#297](https://github.com/ilv78/Art-World-Hub/issues/297))
 - Deploy smoke test: verify /api/version matches deployed tag ([#296](https://github.com/ilv78/Art-World-Hub/issues/296))
 - CI: validate CHANGELOG.md contains entry for release version before tagging ([#295](https://github.com/ilv78/Art-World-Hub/issues/295))
-- v3: Step 7 — Migrate production toAlem Dart.art domain ([#288](https://github.com/ilv78/Art-World-Hub/issues/288))
+- v3: Step 7 — Migrate production to Alem Dart.art domain ([#288](https://github.com/ilv78/Art-World-Hub/issues/288))
 - v3: Step 6 — Post-deploy verification ([#287](https://github.com/ilv78/Art-World-Hub/issues/287))
 - v3: Step 5 — Deploy to production ([#286](https://github.com/ilv78/Art-World-Hub/issues/286))
 - v3: Step 4 — Version bump to v3.0.0 ([#285](https://github.com/ilv78/Art-World-Hub/issues/285))

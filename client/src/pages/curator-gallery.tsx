@@ -100,8 +100,8 @@ export default function CuratorGalleryPage() {
               url={getCanonicalShareUrl()}
               itemType="exhibition"
               itemId={gallery.id}
-              title={`${gallery.name} — ExposiçãoAlem Dart`}
-              description={gallery.description || `Exposição curada por ${curatorName} naAlem Dart.`}
+              title={`${gallery.name} — Exposição Alem Dart`}
+              description={gallery.description || `Exposição curada por ${curatorName} na Alem Dart.`}
               imageUrl={gallery.artworks[0]?.imageUrl}
             />
             {gallery.artworks.length > 0 && layout && (

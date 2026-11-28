@@ -185,7 +185,7 @@ export default function AuthPage() {
             <CardHeader>
               <CardTitle className="font-serif text-2xl">Iniciar sessão</CardTitle>
               <CardDescription>
-                Bem-vindo de volta àAlem Dart.
+                Bem-vindo de volta à Alem Dart.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">

@@ -331,7 +331,7 @@ function FAQSection() {
             Perguntas Frequentes
           </h2>
           <p className="text-muted-foreground text-sm mt-2">
-            Tudo o que precisas de saber sobre comprar e vender naAlem Dart.
+            Tudo o que precisas de saber sobre comprar e vender na Alem Dart.
           </p>
         </div>
         <Accordion type="single" collapsible className="w-full">

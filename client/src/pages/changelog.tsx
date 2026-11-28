@@ -16,7 +16,7 @@ export default function Changelog() {
 
   return (
     <div className="max-w-3xl mx-auto py-12 px-6">
-      <Helmet><title>Registo de Alterações —Alem Dart</title></Helmet>
+      <Helmet><title>Registo de Alterações — Alem Dart</title></Helmet>
       {isLoading ? (
         <div className="space-y-4">
           <Skeleton className="h-10 w-1/3" />
