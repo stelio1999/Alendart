@@ -41,16 +41,22 @@ app.use(
     contentSecurityPolicy:
       process.env.NODE_ENV === "production"
         ? {
-            directives: {
-              ...helmet.contentSecurityPolicy.getDefaultDirectives(),
-              "style-src": [
-                "'self'",
-                "https://fonts.googleapis.com",
-                "'unsafe-inline'",
-              ],
-              "font-src": ["'self'", "https://fonts.gstatic.com", "data:"],
-            },
-          }
+          directives: {
+            ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+            "style-src": [
+              "'self'",
+              "https://fonts.googleapis.com",
+              "'unsafe-inline'",
+            ],
+            "font-src": ["'self'", "https://fonts.gstatic.com", "data:"],
+            "img-src": [
+              "'self'",
+              "data:",
+              "blob:",
+              "https://res.cloudinary.com",
+            ],
+          },
+        }
         : false,
     // AlenDartpublishes art / blog / exhibition content explicitly intended
     // to be shared and embedded across the web (Facebook OG previews, Pinterest
@@ -156,9 +162,9 @@ app.use(
   // It is the only port that is not firewalled.
   const port = parseInt(process.env.PORT || "5000", 10);
   httpServer.listen(port, "0.0.0.0", () => {
-  logger.info(
-    { port, host: "0.0.0.0" },
-    "Server listening successfully",
-  );
-});
+    logger.info(
+      { port, host: "0.0.0.0" },
+      "Server listening successfully",
+    );
+  });
 })();
